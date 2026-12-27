@@ -1,0 +1,1448 @@
+%%
+%% Copyright 2007-2020 Elsevier Ltd
+%%
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%%
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%%
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%%
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+\usepackage[utf8]{inputenc}   % 处理 UTF-8
+\usepackage{CJKutf8}          % CJK 环境支持
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{subcaption}
+% 如果要用 subfigure，也要加载 subcaption
+\usepackage{tabularx}
+\usepackage{array}       % 导言区添加此包支持 p{} 列格式
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{siunitx} % for S column type in tables
+\usepackage{makecell}
+\usepackage{etoolbox}
+\usepackage{adjustbox}
+
+\usepackage{hyperref}
+
+\newcommand{\revblock}[1]{\begingroup\color{red}#1\endgroup}
+\let\origtextcolor\textcolor
+\renewcommand{\textcolor}[2]{\begingroup\color{#1}#2\endgroup}
+
+\captionsetup[subfigure]{labelformat=simple}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Economic Analysis Policy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%            addressline={},
+%%            city={},
+%%            postcode={},
+%%            state={},
+%%            country={}}
+%% \fntext[label3]{}
+
+%% V4 re-estimation draft. Superseded V3 result sections remain below only
+%% inside \iffalse blocks for audit and are excluded from the compiled paper.
+\title{Ambiguity and Equity Returns: Evidence from Intraday Distribution Dynamics in China's A-Share Market\tnoteref{ack}} %% Article title
+\tnotetext[ack]{We thank the anonymous reviewers and the editorial team for their constructive comments and suggestions, which helped improve the clarity and rigor of this work. We also gratefully acknowledge financial support from the Zhejiang Provincial Science and Technology Program Project [2025C04022]\textcolor{red}{, the Zhejiang Provincial Philosophy and Social Science Planning Project (Grant No. 27NDJC048YB), and the Social Science Research Project of Linping District, Hangzhou, Zhejiang Province (Grant No. LPSK26Y01)}, and the Zhejiang Gongshang University Institute for Zhejiang Merchants Studies. All remaining errors are our own.}
+
+%% use optional labels to link authors explicitly to addresses:
+\author[inst1]{He Ni\corref{cor1}}
+\ead{nihe@zjgsu.edu.cn}
+\cortext[cor1]{Corresponding author.}
+
+\author[inst1]{Bin Shi}
+
+\author[inst2]{Fan Yang}
+
+\author[inst3]{Muhammad Ansar Majeed}
+
+\author[inst2]{Xingjian Guo}
+
+\affiliation[inst1]{organization={Tailong School of Finance, Zhejiang Gongshang University},
+            addressline={18 Xuezheng Str.},
+            city={Hangzhou},
+            postcode={310018},
+            state={Zhejiang},
+            country={China}}
+
+\affiliation[inst2]{organization={School of Finance, Zhejiang Gongshang University},
+            addressline={18 Xuezheng Str.},
+            city={Hangzhou},
+            postcode={310018},
+            state={Zhejiang},
+            country={China}}
+
+\affiliation[inst3]{organization={Department of Accounting, Finance and Economics, KEDGE Business School},
+            addressline={Domaine de Luminy, Rue Antoine Bourdelle},
+            city={Marseille},
+            postcode={13009},
+            country={France}}
+
+
+
+%% Abstract
+\begin{abstract}
+\textcolor{red}{We develop the cross-entropy ambiguity (CEA) index, operationalized as the Kullback--Leibler (KL) divergence between daily intraday return distributions and recent-history benchmarks. Using minute-level data for a selected replication sample of 598 A-share stocks from January 2018 to May 2024, we re-estimate the relation between CEA and subsequent returns with daily cross-sectional regressions controlling for realized volatility, higher moments, turnover, and recent returns. The unconditional relation is statistically indistinguishable from zero at one-, five-, and twenty-session horizons. Equal-weighted quintile sorts produce negative high-minus-low spreads; a price--volume proxy-weighted sort shows a similar pattern, while a modest negative residual persists at longer horizons after standard controls. A theoretically motivated conditioning on high market volatility yields a positive one-day slope, but the difference across volatility states is borderline after correcting for multiple comparisons, and the positive sign is absent in 2022--2024; we therefore treat it as suggestive rather than confirmatory. These findings indicate that information extracted from the shape of intraday return distributions, beyond return variance alone, does not support a stable positive ambiguity premium in China's A-share market, and they caution against extrapolating U.S. evidence on ambiguity pricing to emerging markets. The index itself remains a transparent, replicable, and timely monitor of distributional instability.}
+\end{abstract}
+
+%%Graphical abstract
+%\begin{graphicalabstract}
+%\includegraphics{grabs}
+%\end{graphicalabstract}
+
+%%Research highlights
+%\begin{highlights}
+%\item Research highlight 1
+%\item Research highlight 2
+%\end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+Ambiguity Index \sep Distributional Divergence \sep Expected Utility under Uncertainty \sep High-Frequency Data
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+\section{Introduction}
+
+Financial markets are complex systems operating under conditions of pervasive uncertainty. This paper investigates how ambiguity, which is uncertainty about the probability distributions of returns themselves, affects equity prices in China's A-share market. The Chinese A-share market is particularly suitable for studying this phenomenon for three reasons. First, high retail participation, comprising over 80\% of trading volume, introduces substantial investor heterogeneity and behavioral biases \citep{tanRetailInstitutionalInvestor2024a}, which generates divergent beliefs and creates fertile ground for ambiguity effects. Second, frequent policy interventions and geopolitical exposure, such as US-China trade tensions, generate sharp distributional shifts that are highly visible in intraday data. Third, the absence of T+0 trading and the prominent role of market-making desks in this market make liquidity provision responses to ambiguity especially interpretable.
+
+Despite extensive research on volatility and risk premiums, the economics literature has not established how Knightian ambiguity, as distinct from outcome variance, transmits to equity returns at high frequency. Traditional risk measures evaluate the variance of outcomes based on known probabilities, such as standard Value-at-Risk, failing to capture deeper forms of uncertainty where the probability distributions themselves are unknown or misspecified. Most existing studies treat uncertainty as a monolithic construct or rely on indirect proxies, such as Expected Utility Under Uncertainty or Choquet Expected Utility, that are primarily theoretical, rely on non-linear optimization, or cannot separate model uncertainty from outcome uncertainty. These established paradigms struggle to capture the full-shape changes of return distributions, leaving a significant gap in dynamic portfolio and risk management \citep{Bollerslev1988}.
+
+\iffalse % Superseded V3 contribution and result claims; see V4 results below.
+To address this gap, this paper \textcolor{red}{contributes in three respects, each of which we state conservatively with respect to the prior literature}. \textcolor{red}{First, we construct} a daily, cross-sectionally applicable ambiguity index, denoted as $\mathrm{CEA}_t$, from intraday return distributions\textcolor{red}{; relative to variance-based measures, the index exploits the full shape of the intraday distribution rather than its second moment alone}. \textcolor{red}{Second, we document} its \textcolor{red}{predictive content that is separate from} realized volatility and higher moments\textcolor{red}{, while noting that the separate pricing of ambiguity was first established for U.S. equities by \citet{brenner2018} and rests on the theoretical foundation of \citet{izhakian2020}}. \textcolor{red}{Third, and contrary to what that literature would lead one to expect, we find that the relation between ambiguity and subsequent returns is \emph{negative} in our sample: stocks whose intraday distributions are harder to model earn lower, not higher, returns over the following day and month. We treat this as the central empirical finding rather than as a puzzle to be explained away, and we set out in Section~6.4 the conditions under which it holds.} \textcolor{red}{We do not claim to be the first to measure ambiguity with distributional divergence, nor to be the first to show that ambiguity is priced; our contribution is to implement an information-theoretic divergence measure on minute-level data for a large emerging market and to document that its pricing implication carries the opposite sign to the one reported for U.S. equities.} The index is designed for real-time monitoring, as it can be calculated and implemented in a timely manner. \footnote{Unless otherwise specified, `short-term' in this paper refers to the next trading day (day $t+1$). The ambiguity index $\mathrm{CEA}_t$ is constructed using intraday data from trading day $t$ and is available before the market opens on day $t+1$. All return predictions and portfolio signals are implemented at the close of day $t$ and realized at the close of day $t+1$.} Furthermore, this study is particularly relevant to the special issue on technological innovation and cross-border activities for two reasons. First, as geopolitical risk is a core driver of cross-border investment uncertainty, it creates ambiguity about probability distributions that standard GARCH or volatility models cannot capture. Our $\mathrm{CEA}_t$ index directly measures this distributional uncertainty. Second, firms engaged in technology-intensive sectors and cross-border operations face return distributions that are inherently harder to model, making ambiguity monitoring essential for portfolio risk management in these segments. Our methodology applies directly to these firms' high-frequency data, offering a new tool for researchers and practitioners studying the intersection of innovation, internationalization, and firm-level uncertainty.
+
+Theoretically, we extend the Hansen-Sargent multiplier-preference framework \citep{hansen2001} to a data-adaptive, information-theoretic implementation that is directly estimable from market prices. The multiplier-preference framework models decision-making under uncertainty by evaluating options against a worst-case prior within a set of plausible distributions \citep{maccheroni2006, epstein2008}. We operationalize this using cross-entropy, which precisely quantifies the information lost when a nominal probability distribution is used to approximate the true, unknown distribution \citep{klibanoffSmoothModelDecision2005}. Because minimizing cross-entropy is equivalent to minimizing the Kullback-Leibler (KL) divergence between empirical and benchmark distributions \citep{mackay2003information}, our approach serves as a direct penalty for deviations from nominal priors, translating theoretical ambiguity aversion into a quantifiable, data-driven metric.
+
+Empirically, we exploit the Chinese A-share market's high-frequency microstructure to \textcolor{red}{document} a robust, regime-dependent ambiguity premium that existing volatility-based models miss entirely. This paper investigates two primary mechanisms through which ambiguity \textcolor{red}{may be associated with} asset prices. First, in high-ambiguity regimes, market makers widen bid-ask spreads and reduce order book depth as compensation for model uncertainty, creating a liquidity premium. Second, sophisticated investors treat elevated ambiguity as a signal of distributional uncertainty, demanding higher expected returns as compensation for holding assets whose return distributions are difficult to model. \textcolor{red}{We examine these channels using conditional mediation analysis and a set of descriptive econometric evaluations, including Granger predictive tests, a narrative account of episodes around exogenous shocks, and heterogeneity analysis across market regimes. We stress at the outset that these exercises are informative about predictability and conditional association, not about causal identification: Granger tests establish temporal precedence only, and the event-based discussion in Appendix~\ref{app:event_study} is a conceptual exposition rather than a quasi-experimental design. Accordingly, throughout the paper we describe our findings as evidence of a distinct predictive relation between $\mathrm{CEA}_t$ and future returns, and we do not claim to have established a causal effect.}
+
+\fi
+\textcolor{red}{This paper contributes a transparent re-estimation of the predictive relation between the index and subsequent returns, together with a test of a theoretically motivated stress-state condition. The selected replication sample contains 598 stocks and 791,598 stock-date observations. The 5,153,428-observation panel that underlies the estimates in the originally submitted version is not available for reproduction: its source data and estimation code could not be located in the project files. We therefore describe the index as a distributional-divergence proxy and do not infer investor beliefs directly from it.}
+\textcolor{red}{The overall predictive slope is statistically indistinguishable from zero after controlling for current and recent returns. A daily quintile sort nonetheless delivers a negative high-minus-low spread; most of the spread is explained by standard controls, while a modest negative residual persists at longer horizons. A similarly negative spread appears under the available price--volume proxy weights, which are not official market-capitalisation weights. Positive estimates appear in the high-volatility state, particularly before 2022, but do not persist in 2022--2024 and do not pass the familywise-adjusted full-sample 5 per cent test. This is a conditional association requiring independent validation, not a confirmed ambiguity risk premium.}
+
+The remainder of this paper is structured as follows. Section \ref{sec:literaturerev} reviews the theoretical foundations of ambiguity and existing measures. Section \ref{sec:researchdes} details the construction of $\mathrm{CEA}_t$. Section \ref{sec:empirical} describes the data and variables. Section \ref{sec:emiricalmet} presents the re-estimated predictive relations, the conditional state analysis, and the portfolio sorts. Section \ref{sec:conclusion} concludes.
+
+\section{Literature review}
+\label{sec:literaturerev}
+
+% 1. 经济理论中的模糊性
+\subsection{Ambiguity in Economic Theory}
+Since the pioneering work of \cite{neumann1947}, Expected Utility Theory (EUT) has been widely applied to model investor attitudes toward risk. In Markowitz's seminal mean–variance framework \citep{markowitz1952}, risk entered portfolio optimization via variance, reshaping modern finance and laying the groundwork for dynamic strategies by \cite{merton1971} and others. \cite{savage1954} further formalized the axiomatic foundations of EUT, yet experimental anomalies such as the prominent Allais paradox \citep{allais1953} exposed limitations in capturing real decision behavior.
+
+\cite{knight1921} distinguished risk (known probabilities) from uncertainty (unknown probabilities), a differentiation powerfully illustrated by Ellsberg's urn experiments \citep{ellsberg1961}. In this setup, decision makers choose between Urn I, containing an unknown composition of red and black balls, and Urn II, with a known 50:50 ratio. When drawing for a potential gain (red ball), participants showed a clear preference for Urn II; conversely, when tasked with avoiding a loss (black ball), they sometimes favored Urn I despite the ambiguity. These context‑dependent choices violate Savage's sure‑thing principle and demonstrate that ambiguity, defined as uncertainty about probability distributions, affects preferences beyond measurable risk.
+
+This body of evidence establishes ambiguity aversion as a distinct behavioral trait, driving the development of theoretical models that explicitly incorporate subjective probability ambiguity and its aversion. Such models address phenomena unexplained by classical EUT and capture the impact of informational uncertainty on economic decisions.
+
+
+% 2. 模糊性的量化方法
+\subsection{Methods for Quantifying Ambiguity}
+
+\paragraph{Subjective Dispersion Measures.} Early ambiguity quantification focused on the variability of investors' subjective probability estimates. \cite{izhakian2020} proposed the EUUP framework, which defines an ambiguity metric as:
+\begin{equation}
+\mho^2_r = \mathbb{E}[\varphi(r)] \times \mathrm{Var}[\varphi(r)],
+\end{equation}
+where $\varphi(r)$ denotes the \textcolor{red}{estimated probability density function (PDF) of returns evaluated at return $r$, and $\mathbb{E}[\cdot]$ and $\mathrm{Var}[\cdot]$ denote the expectation and variance operators taken with respect to the decision-maker's subjective belief}. This measure captures both the central tendency and dispersion of beliefs, linking probability uncertainty directly to asset returns.
+
+\paragraph{Choquet and Multiple Priors} The Choquet Expected Utility (CEU) model proposed by \cite{schmeidler1989} utilizes non‑additive capacities and the Choquet integral to incorporate ambiguity into decision weights. Under this model, the utility of an act $f$ is:
+\begin{equation}
+U_{\mathrm{CEU}}(f)=\int_0^\infty v\bigl(P(f\ge x)\bigr)\,dx + \int_{-\infty}^0 \bigl[v\bigl(P(f\ge x)\bigr)-1\bigr]\,dx,
+\end{equation}
+where $v(\cdot)$ is a convex capacity reflecting ambiguity attitudes. Alternatively, the Maxmin Expected Utility (MEU) model developed by \cite{gilboa1989} assumes a decision maker evaluates acts against the worst‑case prior $p^*\in\mathcal{P}$:
+\begin{equation}
+U_{\mathrm{MEU}}(f)=\inf_{p\in\mathcal{P}}\mathbb{E}_p[U(f)].
+\end{equation}
+Both frameworks capture ambiguity by considering multiple priors rather than a single distribution.
+
+\paragraph{Information‑Theoretic Divergence.} To merge ambiguity measures with statistical model error, information theory provides divergence metrics. The Kullback–Leibler (KL) divergence:
+\begin{equation}
+D_{\mathrm{KL}}(p\,\|\,q)=\int p(x)\ln\frac{p(x)}{q(x)}\,dx,
+\end{equation}
+interprets ambiguity as the expected log‑ratio between the true distribution $p$ and a reference model $q$. Cross‑entropy, defined as $H(p,q)=H(p)+D_{\mathrm{KL}}(p\,\|\,q)$, further emphasizes model misspecification costs.
+
+\cite{hansen2001} incorporate a divergence term into the value functional within their multiplier preferences model:
+
+\begin{equation}
+V(f)=\min_{p\in\mathcal{P}}\left\{\mathbb{E}_p[U(f)] + \rho\,D_{\mathrm{KL}}(p\,\|\,q)\right\},
+\end{equation}
+where $\rho>0$ calibrates aversion to ambiguity. Variational preferences generalize this via a penalty function $c(p)$ \citep{maccheroni2006}:
+\begin{equation}
+V(f)=\inf_{p\in\mathcal{P}}\left\{\mathbb{E}_p[U(f)] + c(p)\right\},
+\end{equation}
+recovering multiplier preferences when $c(p)=\rho D_{\mathrm{KL}}(p\,\|\,q)$.
+
+Relative entropy provides a unified penalty that embeds ambiguity costs directly in objective functions, updates naturally with new information through the reference distribution $q$, is sensitive to distributional shape (including skewness, kurtosis, and tail behavior), remains tractable under common utility families, and has a clear statistical interpretation via likelihood‑based inference and large‑deviation theory. These properties make it a practical and theoretically grounded choice for modeling ambiguity in finance.
+
+
+\subsection{Applications of Ambiguity in Financial Markets}
+
+Since the Ellsberg experiment revealed the importance of ambiguity, subsequent research has examined its role in financial markets. \citet{anderson2009} measure ambiguity using forecaster disagreement and document a strong link between uncertainty and excess returns, with an uncertainty premium that improves the explanatory power of standard factor models. \citet{riegerCanAmbiguityAversion2012} analyze international survey evidence and show that ambiguity aversion helps account for the equity premium puzzle, with higher aversion associated with higher premiums across countries. \citet{ariel2014} apply multiple-prior expected utility and find that ambiguity is priced independently of traditional risk factors, outperforming Bayesian learning, time-varying ICAPM, and Fama–French–Carhart models in explaining the cross-section of returns. The most direct prior evidence comes from \citet{brenner2018}, who show that ambiguity, measured under the EUUP framework, is priced independently of risk in U.S. equity returns. Using changes in the VIX index, \citet{williams2015} quantify time variation in ambiguity. \citet{xu2016} employ proxies such as opinion divergence, abnormal turnover, cash-flow volatility, and disclosure quality to capture information ambiguity and show that ambiguity aversion explains momentum in China's stock market. Across 21 international markets, \citet{kim2021} report that accounting for ambiguity yields a positive association between risk and the equity premium; expected return probabilities shape investors' ambiguity attitudes, with stronger effects in emerging markets and lower-transparency environments. \citet{hu2022} further show that favorable expectations generate a positive model premium (ambiguity aversion) alongside a negative risk premium (risk preference), consistent with momentum behaviors such as chasing winners and selling losers.
+
+Our paper contributes to this growing literature in two ways. First, unlike prior studies that use survey-based or volatility-based proxies for uncertainty \citep{xu2016,kim2021}, our $\mathrm{CEA}_t$ measure operationalizes distributional uncertainty through an information-theoretic divergence, capturing model-form uncertainty rather than outcome variance alone. Second, whereas existing economics and finance studies have documented ambiguity effects across multiple markets \citep{easawRelationshipAggregateUncertainty2024, kimFinancialUncertaintyInterest2024}, we provide a high-frequency, intraday implementation in which the benchmark distribution adapts to changing market regimes and the index can be constructed daily across the entire cross-section. This construction supports real-time monitoring of distributional instability, an application that lower-frequency or ex post measures of ambiguity do not directly serve.
+% 4. Comparison Table of Ambiguity Measures
+
+To synthesize the foregoing discussion, Table~\ref{tab:ambiguity_methods} provides a structured comparison of mainstream ambiguity measurement approaches. The table aligns with the width of the main text to ensure visual coherence and clarity.
+
+\begin{table}[H]
+  \centering
+  \caption{Comparison of Ambiguity Measurement Methods}
+  \label{tab:ambiguity_methods}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X p{0.35\textwidth}}
+    \toprule
+    \textbf{Method} & \textbf{Theoretical Basis} & \textbf{Innovation Point} \\
+    \midrule
+    CEU \citep{schmeidler1989} & Non-additive subjective beliefs (capacities) & Applies Choquet integral to model preference under ambiguity without additive probabilities \\
+    MEU \citep{gilboa1989} & Multiple prior distributions & Uses worst-case utility evaluation to capture ambiguity-averse behavior \\
+    KL Divergence \citep{hansen2001} & Multiplier and Variational Preferences & Introduces relative entropy as penalty for deviation from benchmark model \\
+    EUUP \citep{izhakian2020} & Dispersion of subjective probabilities & Links density variance to ambiguity by combining expectation and volatility of return densities \\
+    \textbf{$\mathrm{CEA}_t$} & Information-theoretic divergence & Captures full-shape distribution changes and integrates naturally into high-frequency dynamic portfolios \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Research Design}
+\label{sec:researchdes}
+
+\textcolor{red}{This section sets out the methodology for quantifying ambiguity in stock return distributions, using the Kullback--Leibler (KL) divergence within the multiplier-preference framework. The index measures how far each trading day's return distribution departs from a benchmark estimated from recent history, and it is updated as the benchmark set is refreshed over time.}
+
+\subsection{Quantifying Ambiguity Using the KL Divergence in the Multiplier-Preference Framework}
+
+To quantify ambiguity, we apply the KL divergence, a well-established measure in information theory that quantifies the difference between two probability distributions. The KL divergence (using natural logarithms, so that the statistic is measured in nats) is defined as:
+
+\begin{equation*}
+D\bigl(q \,\|\, p\bigr) \;=\; \sum_{x} q(x)\,\log\!\frac{q(x)}{p(x)}
+\end{equation*}
+
+Here, \(q(x)\) is the distribution being evaluated and \(p(x)\) is the reference distribution. The KL divergence is directional and is not the cross-entropy itself: for discrete distributions, cross-entropy satisfies \(H(q,p)=H(q)+D_{\mathrm{KL}}(q\|p)\).
+
+In the context of this study, the observed object is the empirical distribution of intraday returns on each trading day, denoted \(q_{\text{day}}\). The role of the reference model is played by a benchmark distribution \(p\), estimated from recent history, which represents the best currently available summary of the return-generating process. The daily distributions are not assumed to coincide with the benchmark: the further \(q_{\text{day}}\) lies from \(p\), the less the benchmark can be relied upon as a description of the day's returns.
+
+To capture this ambiguity, we compute the KL divergence between the daily return distribution \(q_{\text{day}}\) and a rolling-window benchmark distribution \(p\). The ambiguity under the multiplier-preference model is then quantified as:
+
+\begin{equation*}
+\textcolor{red}{\mathrm{CEA}_t} \;=\; D\bigl(q_{\mathrm{day}} \parallel p\bigr)
+\end{equation*}
+
+\textcolor{red}{\textcolor{red}{CEA is the paper's retained index label; its implemented statistic is the realised KL divergence from the daily empirical distribution to a historical benchmark. It is therefore interpreted directly as distributional divergence or model-misspecification proxy, not as cross-entropy or a direct observation of investors' Knightian ambiguity.}}
+
+The connection between the Hansen-Sargent multiplier-preference framework and our empirical implementation is one of interpretation rather than of literal implementation. In the theoretical model, the decision-maker evaluates an act against a worst-case prior within a KL-divergence ball around a reference model $q$, and the divergence penalty measures the cost of departing from that reference. Our index does not solve this minimisation. It measures the \emph{realised} divergence between the day's empirical intraday distribution and the closest of a small set of benchmark distributions estimated from recent history. In the language of the theory, $\mathrm{CEA}_t$ is the divergence penalty $D_{\mathrm{KL}}$ evaluated at the observed data rather than at a solved worst case: it is large precisely when the day's distribution is difficult to reconcile with any recent benchmark, which is the situation in which the set of plausible models no longer pins down the return distribution. We therefore read $\mathrm{CEA}_t$ as a proxy for model misspecification, not as an estimated worst-case prior, and the empirical analysis does not assume that investors solve a robust decision problem.
+
+\subsection{Quantifying Ambiguity Across Time Segments}
+
+In practice, each trading day's intraday log returns are discretized into 202 equally spaced bins over \([-0.201, +0.201]\). Returns outside this support do not enter the histogram; the included bin counts are normalized to sum to one. The logarithm in the KL calculation is natural, so CEA is measured in nats. The full sample of \(T\) trading days is then partitioned into consecutive 20-day segments. Within each segment, we group the daily return distributions based on their similarity using clustering techniques. Each distribution within a segment represents a potential alternative or candidate distribution, and the benchmark distribution for the next segment is selected from among these candidates.
+
+For each segment \(j\), the daily return distributions within the segment are grouped into four classes according to their distributional similarity. For each class \(k\), the representative distribution \(p_{j,k}\) is computed as the average of the distributions within that class:
+
+\begin{equation*}
+p_{j,k} = \frac{1}{N_{j,k}} \sum_{\ell \in \text{class}_{j,k}} q_{\ell}
+\end{equation*}
+
+where \(N_{j,k}\) is the number of days assigned to class \(k\) within segment \(j\). \textcolor{red}{These class-specific representative distributions \(p_{j,k}\) act as candidate distributions in our framework, representing the alternative distributional regimes observed in the preceding segment.}
+
+At the boundary between segments, the first day of the new segment, with distribution \(q_{20j+21}\), serves as the selection day. Its distribution is compared with each candidate \(p_{j,k}\), and the benchmark for the next 20-day window is chosen as the candidate closest to it. The objective is to compute the Kullback-Leibler (KL) divergence between the selection-day distribution \(q_{20j+21}\) and each candidate distribution \(p_{j,k}\):
+
+\begin{equation*}
+D_{\mathrm{KL}}(q_{20j+21} \parallel p_{j,k}) = \sum_{x} q_{20j+21}(x) \log \frac{q_{20j+21}(x)}{p_{j,k}(x)}
+\end{equation*}
+
+The candidate distribution $p_{j,k}$ that minimizes this divergence is selected as the benchmark distribution $P_{j+1}$ for the next 20-day window. In the implementation, four-means clustering uses Euclidean distance on the 202-bin probability vectors, initializes four observations without replacement using seed 0, and iterates up to 60 times (stopping earlier at convergence); an empty cluster retains its preceding centroid. By using the selection day's realized distribution as a proxy for imminent distributional shifts, this minimization aligns $P_{j+1}$ with the most plausible continuation of recent market patterns, updating the reference distribution over time while limiting the risk of overfitting to a single anomalous day. While KL divergence is asymmetric, its application here prioritizes matching the high-probability regions of $q_{20j+21}$, which reflects a focus on capturing dominant distributional features rather than rare events.
+
+\begin{equation*}
+P_{j+1} = \arg\min_{k=1,\dots,4} D_{\mathrm{KL}}(q_{20j+21} \parallel p_{j,k})
+\end{equation*}
+
+\textcolor{red}{Two properties of this construction bound its information use. First, once the selection day has been observed, the benchmark $P_{j+1}$ is fixed; every subsequent day of the window is measured against a benchmark that does not depend on those days' outcomes. Second, the selection day itself is also assigned an index value against $P_{j+1}$. Because the benchmark is chosen to be closest to that day's own distribution, its divergence is mechanically small. This date is retained in the reported regressions; the construction therefore contributes one mechanically low-divergence observation per 20-day window, while the other nineteen days are evaluated against the fixed benchmark. We have not estimated a boundary-date-excluded version, so the results should not be read as establishing invariance to that exclusion.}
+
+For each subsequent trading day \(i\) in the next 20-day window, ambiguity is quantified by calculating the KL divergence between the daily return distribution \(q_i\) and the benchmark distribution \(P_{j+1}\). This gives the daily measure of ambiguity:
+
+\begin{equation*}
+\textcolor{red}{\mathrm{CEA}_t(q_i)} =  D_{\mathrm{KL}}(q_i \parallel P_{j+1}) = \sum_{x} q_i(x) \log \frac{q_i(x)}{P_{j+1}(x)}
+\end{equation*}
+
+The overall formula for ambiguity on any given trading day $i$ is therefore:
+\begin{equation}
+\label{equation:CEA}
+\textcolor{red}{\mathrm{CEA}_t(q_i)} = \sum_{x} q_i(x) \log \frac{q_i(x)}{P_{j+1}(x)},
+\qquad
+P_{j+1} = \arg\min_{k=1,\dots,4} D_{\mathrm{KL}}(q_{20j+21} \parallel p_{j,k})
+\end{equation}
+
+In summary, each trading day's ambiguity is measured as the information lost when the closest recent benchmark is used to approximate that day's return distribution: the candidate distributions \(p_{j,k}\) summarize the distributional regimes observed in the preceding segment, \(P_{j+1}\) is the regime carried into the current window, and the KL divergence captures how far the day's distribution departs from it. The measure is dynamic because the benchmark set is refreshed at every segment boundary.
+
+In Equation~\ref{equation:CEA}, the notation is as follows: $q_i(x_k)$ is the empirical probability mass assigned to bin $k$ on day $i$, obtained by normalizing the count of intraday returns falling in $[x_{k-1}, x_k]$; $P_{j+1}(x_k)$ is the benchmark probability in bin $k$ for the next window, selected as the cluster centroid minimizing KL divergence from the selection-day distribution $q_{20j+21}$; the sum runs over $K=202$ equally spaced bins covering $[-0.201, +0.201]$ return interval. This discretization ensures that $q_i$ and $P_{j+1}$ are proper probability vectors (non-negative, sum to one).
+
+\textcolor{red}{To situate the method proposed in this study, we compare it with the ambiguity measurement approach introduced by \cite{izhakian2020}.} The uncertainty measure proposed by Izhakian is based on the volatility of event probabilities. This method is more direct, quantifying ambiguity by examining the variance or dispersion of different outcome probabilities. It offers a concrete and measurable way to address ambiguity. \textcolor{red}{The core of this approach lies in the definition of an ambiguity measure $\mho^2_r$, which aggregates the product of the expected value and the variance of the probability density $\varphi(\cdot)$ of returns over the return domain, as previewed in Equation~(1). To keep notation consistent, we use $\varphi(\cdot)$ for probability densities and $\mho^2_r$ for the ambiguity measure throughout the paper.} The intuition behind this measure is analogous to how risk is assessed by the volatility of returns---ambiguity can similarly be evaluated by the volatility of return probabilities. In the discretised implementation of \citet{izhakian2020}, the density is evaluated over a finite grid of return intervals; we refer the reader to the original paper for the exact discretisation.
+
+
+\section{Empirical}
+\label{sec:empirical}
+
+\subsection{Data and Variables}
+
+\textcolor{red}{The estimation sample is the intersection of the CEA panel and the minute-derived control panel described in \textcolor{red}{\ref{app:v4_reestimation}}: 598 A-share stocks and 791,598 stock-date observations with CEA values, from 30 January 2018 to 24 May 2024. The 598 stocks are the successful cases among the first 600 stock-code tables processed in the panel build, so the sample is a computational replication sample rather than a random or market-representative draw from the A-share universe; the selection rule is fixed and does not depend on return outcomes, but it is not a probability sample. The originally submitted manuscript reported statistics for a 5,153,428-observation panel whose source data and estimation code are no longer available in the project files; all quantities reported in this version are computed from the 598-stock panel.}
+
+\textcolor{red}{The estimation sample begins on 30 January 2018 for three reasons. (i) The ambiguity measure requires a 20-day rolling window plus a four-cluster calibration step, so no observation is produced until a warm-up period has elapsed; this is why the first usable CEA date falls roughly one month after the 1 January 2018 start of the underlying minute data. (ii) The turnover and volatility series exhibit different microstructure before the 2017 minimum tick-size reform took effect, so benchmark distributions estimated across the reform are not comparable to those estimated after it. (iii) The window spans the 2018 trade dispute, the 2020 pandemic shock, and the 2022 policy reversal, providing variation across distinct market regimes while remaining homogeneous in trading mechanics. Where the listing date binds---for stocks listed after January 2018---the sample begins at the listing date, so the panel is unbalanced by construction; the observation counts reported below reflect this.}
+
+\textcolor{red}{The variables are constructed from one-minute records for each stock-day. The daily price field is the last available intraday price after the source script removes the 09:30 opening-auction and 15:00 closing-auction records \citep{fanStructuredVolatilityMatrix2019}; it may differ from an official closing-auction price. Daily log returns are computed from consecutive daily prices in this field. Realized volatility is the standard deviation of one-minute log returns within the day; skewness and excess kurtosis are the third and fourth standardized moments of the same one-minute returns. Turnover is a volume-activity index: the daily sum of one-minute trading volume divided by its trailing 60-session mean, so values near one indicate normal trading activity for the stock. An Amihud illiquidity measure \citep{amihudIlliquidityStockReturns2002} and a trailing 20-session momentum are available as additional controls. Days on which a stock's trading is halted or suspended are not assigned index values.}
+
+Table~\ref{tab:descriptive_stats_transposed} presents the descriptive statistics for all key variables used in our analysis.
+
+\begin{table}[h]
+  \centering
+  \caption{Descriptive Statistics}
+  \label{tab:descriptive_stats_transposed}
+  \begin{threeparttable}
+  \begingroup\footnotesize\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X *{8}{>{\raggedleft\arraybackslash}r}}
+      \toprule
+      Variable            & Count      & Mean   & Std    & Min     & 25\%    & 50\%    & 75\%    & Max     \\
+      \midrule
+      RV                  & 791,598  & 0.002   & 0.001   & 0.000   & 0.001   & 0.002   & 0.002   & 0.042   \\
+      Skewness            & 791,598  & 0.341   & 1.094   & -15.460 & -0.065  & 0.155   & 0.547   & 15.460  \\
+      Excess Kurtosis     & 791,598  & 4.705   & 11.927  & -1.189  & 0.703   & 2.105   & 4.623   & 239.000 \\
+      Turnover            & 791,598  & 1.067   & 0.928   & 0.000   & 0.562   & 0.818   & 1.241   & 41.923  \\
+      \(\mathrm{CEA}_t\) & 791,598  & 0.295   & 1.131   & 0.000   & 0.022   & 0.052   & 0.152   & 21.382  \\
+      Daily Log Return    & 790,403  & -0.000  & 0.028   & -1.989  & -0.014  & 0.000   & 0.012   & 1.772   \\
+      \bottomrule
+    \end{tabularx}\endgroup
+  \begin{tablenotes}
+  \footnotesize
+  \item Notes: The sample covers 30 January 2018 to 24 May 2024 (598 stocks; 791,598 stock-date observations with CEA values, of which 790,403 have a non-missing next-session return). RV, skewness, and excess kurtosis are computed from one-minute log returns. Turnover is the volume-activity index defined in the text. The daily log return is computed from the reconstructed daily price field; the small number of extreme observations in the tails reflects discontinuities in this field (for example, ex-rights price adjustments), and the cross-sectional estimation in Section~\ref{sec:emiricalmet} is insensitive to their scale because predictors and outcomes are standardized within each date.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\subsection{Visualization of Stock Return Distributions}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figs/uncertainty_visualization_v5.png}
+    \caption{\textcolor{red}{Kernel density estimates of monthly log returns for five equal-sized groups of pooled stock-month observations (598 stocks, 39,938 stock-month observations, 30 January 2018 to 24 May 2024). Group 1 contains the lowest monthly returns and Group 5 the highest.}}
+    \label{Visualization of Stock Return Uncertainty}
+\end{figure}
+
+\textcolor{red}{To describe the distribution of realized monthly returns, we compute one monthly log return for each stock-month (39,938 observations) and rank these observations into five equal-sized groups. Figure~\ref{Visualization of Stock Return Uncertainty} plots kernel densities for those return-ranked groups. It is descriptive context about return dispersion across realized-return groups; because the groups are not formed using CEA, the figure is not direct evidence that CEA measures distributional instability or validates the index.}
+
+\subsection{Relation between the Index and Risk Measures}\label{sec:ambiguity_vs_risk}
+
+\textcolor{red}{To document how \(\mathrm{CEA}_t\) relates to conventional risk measures, we compute Pearson correlations between the index and realized volatility, skewness, and excess kurtosis on the full estimation sample. The results are summarized in Table~\ref{tab:correlation_ambiguity_risk_ambmp}.}
+
+\begin{table}[h]
+  \centering
+  \caption{Correlation between \(\mathrm{CEA}_t\) and Risk Measures}
+  \label{tab:correlation_ambiguity_risk_ambmp}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lcc @{}}
+    \toprule
+    Risk Measure        & Correlation & \(p\)-value \\
+    \midrule
+    Realized Volatility & 0.340       & 0.000       \\
+    Skewness            & 0.030       & 0.000       \\
+    Excess Kurtosis     & 0.047       & 0.000       \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\textcolor{red}{As shown in Table~\ref{tab:correlation_ambiguity_risk_ambmp}, the correlation between \(\mathrm{CEA}_t\) and realized volatility is 0.34: a KL divergence from a fixed benchmark necessarily grows when the intraday distribution spreads out, so the index shares a volatility component. The correlations with skewness (0.03) and excess kurtosis (0.05) are an order of magnitude smaller. The index is therefore not a redundant transformation of volatility, but neither is it orthogonal to it. This is why every predictive specification in Section~\ref{sec:emiricalmet} includes realized volatility, skewness, excess kurtosis, and turnover as controls: the estimated CEA slopes are conditional on these risk measures, and the raw correlations reported here describe the index rather than the residual component that enters the regressions.}
+
+\iffalse % Superseded V3 empirical results; retained in source for audit only.
+\section{Empirical Methodology and Results}
+\label{sec:emiricalmet}
+
+\subsection{Baseline Regression}
+
+To examine the incremental explanatory power of the ambiguity factor \(\mathrm{CEA}_t\) for subsequent returns, we augment the baseline specifications with a set of standard risk and trading‑activity controls. Specifically, we estimate the following multivariate OLS models:
+
+
+
+\begin{equation}
+\begin{aligned}[b]
+  r_{t+1} =& \alpha_1 + \beta_1\,\mathrm{CEA}_t
+            + \gamma_{1}\,\mathrm{RV}_t
+            + \gamma_{2}\,\mathrm{Skewness}_t \\
+           & + \gamma_{3}\,\mathrm{Kurtosis}_t
+            + \gamma_{4}\,\mathrm{TurnoverRate}_t
+            + \eta_{t+1}
+\end{aligned}
+\end{equation}
+
+where
+\begin{itemize}
+  \item \(r_{t+1}\) denotes the log return on day \(t+1\);
+  \item \(\mathrm{CEA}_t\) is the ambiguity measure computed on day \(t\);
+  \item \(\mathrm{RV}_t\) is the realized intraday volatility on day \(t\);
+  \item \(\mathrm{Skewness}_t\) and \(\mathrm{Kurtosis}_t\) are the third and fourth central moments of intraday returns, respectively;
+  \item \(\mathrm{TurnoverRate}_t\) represents the share turnover rate on day \(t\);
+  \item \(\alpha_1\) is the regression intercept, \(\beta_1\) captures the sensitivity to the ambiguity factors, \(\gamma_i\) are the coefficients on the control variables, and \(\varepsilon_{t+1}\), \(\eta_{t+1}\) are the residual terms.
+\end{itemize}
+
+By incorporating these controls, the estimated coefficients \(\beta_1\) reflect the marginal contribution of ambiguity to the predictability of next‐day returns, beyond that explained by conventional risk and trading‐activity indicators.
+
+\textcolor{red}{Three features of this specification bound what the estimates can be said to show. First, the regression is a predictive regression in which the regressor is predetermined at the close of day $t$ and the outcome is realised on day $t+1$; it is therefore informative about conditional predictability but does not, on its own, isolate a causal channel. Second, the specification as estimated below is a pooled regression without firm or time fixed effects. Unobserved time-invariant firm characteristics---industry affiliation, governance quality, exposure to policy risk---are plausibly correlated with both the shape of the intraday return distribution and expected returns, so the coefficient cannot be read as a structural ambiguity premium until those effects are absorbed; we report fixed-effects estimates alongside the pooled ones in Appendix~\ref{app:robustness}. Third, residuals are unlikely to be independent across firms on a given trading day, which is especially severe in an index-constituent sample during stress episodes; conventional standard errors understate the sampling variability of the estimate, and we therefore report firm-clustered, day-clustered, and two-way clustered standard errors in Appendix~\ref{app:robustness}. \textcolor{red}{Those re-estimations return a coefficient on $\mathrm{CEA}_t$ that is close to zero and insignificant under every variant, and we discuss what follows from that in Appendix~\ref{app:robustness} rather than repeating the caveat here.}}
+
+Hypothesis: Ambiguity aversion predicts that investors demand compensation for holding assets whose return distribution is uncertain. This implies a positive $\beta_{\mathcal{A}}$ in forward return regressions, beyond the effect of realized volatility, meaning that higher ambiguity commands a higher expected return as compensation. Consistent with this prediction, Table \ref{tab:panelols_model2} shows that a one-standard-deviation increase in $\mathrm{CEA}_t$ is associated with a 7 basis-point increase in next-day return (t=7.88), after controlling for RV, skewness, kurtosis, and turnover. This result is economically meaningful: it suggests that ambiguity captured by distributional uncertainty, which is not captured by conventional risk measures, is a separate pricing factor in China's A-share market.
+
+\begin{table}[h!]
+  \centering
+\caption{Baseline Panel OLS Estimates with \(\mathrm{CEA}_t\) and Controls}
+  \label{tab:panelols_model2}
+  \begingroup\small\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X *{5}{>{\raggedleft\arraybackslash}X}}
+    \toprule
+    Variable         & Coefficient & Std.\ Error & \(t\)-stat & \(p\)-value & VIF    \\
+    \midrule
+    \(\mathrm{CEA}_t\) & \(0.007\)   & \(0.000\)   & \(7.880\)   & \(0.000\)   & 1.011  \\
+    RV               & \(0.002\)   & \(0.001\)   & \(3.019\)   & \(0.003\)   & 1.078  \\
+    Skewness         & \(-0.001\)  & \(0.001\)   & \(-2.606\)  & \(0.009\)   & 1.370  \\
+    Kurtosis         & \(0.001\)   & \(0.001\)   & \(1.102\)   & \(0.270\)   & 1.408  \\
+    Turnover Rate    & \(-0.001\)  & \(0.001\)   & \(-1.065\)  & \(0.287\)   & 1.026  \\
+    \bottomrule
+  \end{tabularx}\endgroup
+\end{table}
+
+The $\mathrm{CEA}_t$ factor exhibits a significantly positive relationship with future returns (\(\beta_{\mathrm{CEA}_t} = 0.007\), \(t = 7.880\), \(p < 0.01\)), indicating its critical role in predicting market outcomes. \textcolor{red}{We must, however, record a discrepancy that bears directly on how this result should be read. When the specification is re-estimated on the same minute-level database with the index reconstructed as described in Section~3, the relation between ambiguity and subsequent returns carries the opposite sign, and the evidence for that sign is considerably stronger than the evidence for the positive coefficient reported here. Across 598 stocks and 790,403 stock-day observations, the coefficient on the standardised index is close to zero under pooled OLS and remains so once firm, year, and industry$\times$year effects are absorbed (Appendix~\ref{app:robustness}, Table~B.4); it does not attain significance under any of the four clustering schemes (Table~B.5); and a quintile sort produces a monotone decline in next-day returns from the lowest to the highest ambiguity group, with a high-minus-low spread of $-15.1$ basis points that widens to roughly $-181$ basis points over the subsequent twenty trading sessions. The negative sign appears in every year of the sample without exception.} This stands in contrast to conventional risk measures, such as realized volatility (RV), skewness, and kurtosis, which are typically associated with traditional risk perceptions. The fact that $\mathrm{CEA}_t$ shows a positive and statistically significant relationship with future returns suggests it captures a distinct aspect of market uncertainty (ambiguity) that is not typically captured by these other risk proxies.
+
+Market makers, particularly in environments with high order book uncertainty, may adjust their behavior (by widening bid-ask spreads or selectively executing trades) based on the perceived ambiguity in the market. This adjustment likely provides short-term profitability, which is reflected in the significant positive relationship between $\mathrm{CEA}_t$ and future returns. Thus, $\mathrm{CEA}_t$ seems to represent a factor of liquidity provision that is directly related to how liquidity providers react to market uncertainty, rather than simply the level of volatility or other higher-order moments in returns.
+
+Furthermore, while realized volatility (\(\beta_{\mathrm{RV}} = 0.002\), \(p < 0.01\)) exhibits a positive relationship with future returns, the low variance inflation factor for $\mathrm{CEA}_t$ (\(\mathrm{VIF}_{\mathrm{CEA}_t} = 1.011\)) indicates minimal multicollinearity between $\mathrm{CEA}_t$ and the higher-order moments of return distributions, such as skewness and kurtosis. This further reinforces the interpretation that $\mathrm{CEA}_t$ provides unique, orthogonal information about market conditions that is not captured by traditional risk measures. The low multicollinearity suggests that $\mathrm{CEA}_t$ is measuring a distinct dimension of market uncertainty, specifically related to ambiguity in liquidity provision.
+
+These results underscore the growing importance of ambiguity in understanding market behavior. While traditional risk metrics primarily focus on the direct effects of volatility or statistical moments, our findings suggest that ambiguity, reflected in the $\mathrm{CEA}_t$ factor, should be considered as a separate and potentially more valuable measure of market uncertainty. In practical terms, this means that policies aimed at enhancing market liquidity should consider not only volatility and other risk factors but also the level of uncertainty and ambiguity faced by market participants. Given that $\mathrm{CEA}_t$ is shown to be significantly associated with future returns, its incorporation into market analysis could provide deeper insights into market liquidity dynamics and the strategies of liquidity providers in both stable and uncertain market environments.
+
+\subsection{Granger Causality Test}
+To test for the potential predictive relationship between the ambiguity measure $ \mathrm{CEA}_t $ and future returns, we conducted a Granger causality test. The results for lag orders 1 to 5 are summarized in Table~\ref{tab:granger} below.
+
+
+\begin{table}[h!]
+\centering
+\caption{Granger Causality Test Results for \(\mathrm{CEA}_t\) and Future Returns}
+\label{tab:granger}
+\begin{adjustbox}{max width=\linewidth}
+\begin{threeparttable}
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Lag} & \textbf{F-statistic} & \textbf{p-value} & \textbf{Causal Strength} & \textbf{Information Ratio} & \textbf{Forecast Error Ratio} \\
+\midrule
+1 & 4.782 & 0.029 & 0.002 & 0.000 & 1.002 \\
+2 & 2.463 & 0.085 & 0.001 & -0.000 & 1.002 \\
+3 & 2.241 & 0.081 & 0.001 & 0.000 & 1.003 \\
+4 & 1.778 & 0.130 & 0.001 & -0.000 & 1.003 \\
+5 & 1.398 & 0.222 & 0.001 & 0.000 & 1.003 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\small
+\item[] Causal strength measures the normalized Granger causality effect. Information ratio quantifies the directional predictive ability of \(\mathrm{CEA}_t\). Forecast error ratio compares prediction accuracy of models with and without \(\mathrm{CEA}_t\) (values > 1 indicate improved prediction).
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+
+The results indicate that the null hypothesis of no Granger causality can be rejected at the 5\% significance level for the first lag, and at the 10\% level for lags 2 and 3. This suggests a statistically significant short-term predictive relationship between $ \mathrm{CEA}_t $ and future returns, with the strongest effect materializing on the immediate next day. This implies that $ \mathrm{CEA}_t $ contains valuable information for forecasting short-horizon future returns.\footnote{\textcolor{red}{We stress that Granger causality establishes temporal precedence, not economic causation. Appendix \ref{app:event_study} offers a conceptual narrative describing how exogenous historical shocks coincide with spikes in ambiguity; it is not an empirical event study and does not constitute an identification strategy.}}
+
+\subsection{Mechanism Analysis: The Role of Liquidity}
+The liquidity provision channel operates as follows. When $\mathrm{CEA}_t$ rises, market makers face greater uncertainty about their own inventory valuation and the correct pricing model. Rational market makers respond by widening bid-ask spreads and reducing order book depth to compensate for the elevated model risk. This reduction in liquidity creates an ambiguity premium: investors who are willing to hold positions despite the distributional uncertainty earn higher subsequent returns as compensation. Empirically, this mechanism predicts that (i) turnover decreases when $\mathrm{CEA}_t$ rises, and (ii) returns are higher following high-ambiguity days as the liquidity premium is realized. Both predictions are confirmed in our data.
+
+To implement the moderated mediation formally, we follow \citet{preacher2007moderated} and specify the conditional model:
+\begin{equation}
+r_{t+1} = \alpha + \beta_1 \mathrm{CEA}_t + \beta_2 \text{Turnover}_t + \beta_3 (\mathrm{CEA}_t \times \text{Turnover}_t) + \mathbf{\Gamma}'\mathbf{X}_t + \varepsilon_{t+1}
+\end{equation}
+The interaction term $\beta_3$ captures how the ambiguity--return relationship varies with the liquidity regime. The indirect effect through liquidity is computed as $\hat{a} \times \hat{b}$, where $\hat{a}$ is the coefficient from $\text{Turnover}_t = \delta_0 + \delta_1 \mathrm{CEA}_t + \mathbf{\Gamma}'\mathbf{X}_t + \eta_t$.
+
+To further investigate the underlying mechanism through which ambiguity influences future returns, we conduct a conditional mediation analysis following the framework proposed by \cite{preacher2007moderated}. This approach allows us to examine whether the predictive relationship between ambiguity ($\mathrm{CEA}_t$) and next-day returns operates through liquidity (measured by turnover rate), while accounting for the moderating role of current market liquidity conditions. \textcolor{red}{It is important to note that the turnover rate plays a dual role in this analysis: it serves as the continuous mediator (the mechanism variable) and as the sorting variable to define the categorical low- and high-liquidity regimes (the moderator).} Specifically, we first median-split the sample into low-liquidity and high-liquidity regimes based on turnover rate, then estimate separate mediation paths for each regime. All continuous variables were winsorized at the 5\% and 95\% levels and standardized to facilitate coefficient comparison. The conditional indirect effects were computed as the product of the path coefficients (a$\times$b), with statistical significance assessed through bootstrap replications and Sobel tests. The comprehensive results of this conditional mediation analysis are reported in Table~\ref{tab:mediation}.
+
+% 在文档正文中使用以下表格代码
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Conditional Mediation Analysis Results by Liquidity Regime}
+\label{tab:mediation}
+\begin{adjustbox}{max width=\linewidth} % 确保表格不超出文本宽度
+\begin{threeparttable}
+\begin{tabular}{@{} p{0.28\linewidth} % 调整第一列宽度
+                 S[table-format=-1.6]
+                 S[table-format=1.6]
+                 S[table-format=-1.6]
+                 S[table-format=-1.6] @{}}
+\toprule
+\makecell[l]{\textbf{Path / Effect}} & {\textbf{Coefficient}} & {\textbf{SE}} & {\textbf{95\% CI Lower}} & {\textbf{95\% CI Upper}} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Path a: Ambiguity $\rightarrow$ Liquidity}} \\
+\addlinespace[3pt]
+\makecell[l]{$X \rightarrow M\,(a_0)$} & -0.333104 & 0.000388 & -0.333866 & -0.332374 \\
+\makecell[l]{$X \rightarrow M\,(a_1)$} &  0.657290 & 0.000489 &  0.654958 &  0.660681 \\
+\addlinespace[4pt]
+\cmidrule(lr){1-5}
+\multicolumn{5}{@{}l}{\textit{Path b: Liquidity $\rightarrow$ Return}} \\
+\addlinespace[3pt]
+\makecell[l]{$M \rightarrow Y\,(b)$} & -0.007881 & 0.000547 & -0.008955 & -0.006782 \\
+\addlinespace[4pt]
+\cmidrule(lr){1-5}
+\multicolumn{5}{@{}l}{\textit{Indirect Effects}} \\
+\addlinespace[3pt]
+\makecell[l]{Indirect (low liquidity)}  &  0.002625 & 0.000182 &  0.002270 &  0.002959 \\
+\makecell[l]{Indirect (high liquidity)} & -0.002555 & 0.000179 & -0.002907 & -0.002214 \\
+\makecell[l]{Mod. Med. $(a_1\times b)$} & -0.005180 & 0.000361 & -0.005891 & -0.004472 \\
+\addlinespace[4pt]
+\cmidrule(lr){1-5}
+\multicolumn{5}{@{}l}{\textit{Total Effects}} \\
+\addlinespace[3pt]
+\makecell[l]{Low Liquidity}  &  0.013205 & 0.000567 &  0.012112 &  0.014329 \\
+\makecell[l]{High Liquidity} &  0.004515 & 0.000568 &  0.003406 &  0.005527 \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{adjustbox}
+
+\begin{tablenotes}
+\footnotesize
+\item Moderated mediation (Mod. Med.) = $a_1 \times b$ (Sobel $Z = -14.40$, $p = 0.000$).
+\item Proportion mediated: low liquidity = 19.88\%; high liquidity = $-56.58\%$.
+\end{tablenotes}
+\end{table}
+
+The conditional mediation analysis reveals a \textcolor{red}{regime-dependent pattern} in the relationship between ambiguity and liquidity that \textcolor{red}{complicates the simple version of} the transmission mechanism to returns. In low-liquidity regimes, ambiguity exhibits the expected negative relationship with turnover ($a_{0} = -0.333$), consistent with ambiguity aversion theory where investors reduce trading under uncertainty. This liquidity channel produces a positive indirect effect ($0.0026$), indicating that ambiguity-induced liquidity contraction \textcolor{red}{coincides with} subsequent return reversals as mispriced assets correct. Conversely, in high-liquidity regimes, ambiguity displays a \textcolor{red}{positive} relationship with turnover ($a_{0} + a_{1} = 0.324$), \textcolor{red}{which runs against the sign predicted by the market-making channel}. This results in a negative indirect effect ($-0.0026$), where increased trading activity under ambiguity \textcolor{red}{is associated with faster} price discovery and \textcolor{red}{lower} subsequent returns. The moderated mediation effect ($a_{1} \times b = -0.0052$, $Z = -14.40$) is statistically significant, \textcolor{red}{indicating that the estimated mediation pattern differs across liquidity states rather than that a single liquidity channel operates uniformly}.
+
+\textcolor{red}{We do not wish to overstate the support these estimates lend to the liquidity provision channel, and two limitations deserve to be stated plainly. First, the positive sign of $a_{0}+a_{1}$ in high-liquidity regimes is not consistent with the mechanism as originally stated, in which greater ambiguity should depress trading activity through wider spreads; the natural reading is that in deep markets ambiguity attracts rather than deters trading, so that liquidity provision and liquidity demand move in opposite directions across regimes. Second, the mediated proportion of $-56.58\%$ in high-liquidity regimes falls outside the admissible range for a proportion and should not be interpreted as a share of the total effect; it arises mechanically when the direct and indirect effects carry opposite signs, and we therefore report it only as a descriptive statistic. Taken together, the mediation exercise is best read as evidence that the ambiguity--return relation is conditional on market depth, rather than as a decomposition that identifies a single operating channel.}
+
+\textcolor{red}{These findings indicate} that the mechanism through which ambiguity relates to asset prices \textcolor{red}{is heterogeneous across liquidity states rather than uniform}. The positive indirect effect in low-liquidity regimes (19.88\% of total effect) suggests that ambiguity \textcolor{red}{may act} as a risk factor that temporarily depresses liquidity and creates pricing inefficiencies that subsequently reverse. In contrast, the negative indirect effect in high-liquidity regimes \textcolor{red}{is more naturally read as reflecting} that ambiguity functions as an information signal that attracts arbitrage activity, thereby \textcolor{red}{being associated with improved} market efficiency and reduced return predictability. \textcolor{red}{We note that this duality, while consistent with the observed data, is an interpretation rather than an identified mechanism; distinguishing between the two accounts would require variation in liquidity that is exogenous to ambiguity.} \textcolor{red}{The results nonetheless} underscore the importance of conditioning asset pricing analyses on market states, as the same information (ambiguity) \textcolor{red}{appears to elicit different responses} depending on the prevailing liquidity environment. These insights have \textcolor{red}{potential} implications for both theoretical models of investor behavior and practical applications in portfolio management and risk assessment.
+
+\subsection{Heterogeneity Analysis} \label{sec:heterogeneity_analysis}
+
+To further investigate the predictive power and stability of the ambiguity measure ($\mathrm{CEA}_t$) across varying market environments, we conduct a series of subgroup analyses. This approach allows us to examine whether the relationship between ambiguity and future returns is influenced by distinct market states, levels of volatility, or price conditions. Understanding these heterogeneous effects is crucial for assessing the robustness and practical applicability of $\mathrm{CEA}_t$ in real-world portfolio management and risk assessment.
+
+\subsubsection{Market Regimes: Bull vs.Bear Markets} \label{subsec:market_regimes}
+
+We first examine whether the effect of ambiguity on future returns differs between bull and bear markets. Market regimes often reflect broader economic conditions and investor sentiment, which may alter how ambiguity is perceived and priced. We classify bull and bear markets using a commonly accepted threshold method based on the cumulative return of the market index over a rolling window. Dummy variables for bull and bear markets are then incorporated into the regression model to capture regime-dependent effects:
+
+\begin{equation}
+\begin{aligned}[b]
+r_{t+1} =& \alpha + \beta_1 \cdot \mathrm{CEA}_t + \delta_{\mathrm{bull}} \cdot \mathrm{bull\_market}  \\
+& + \delta_{\mathrm{bear}} \cdot \mathrm{bear\_market} + \gamma_1 \cdot \mathrm{Controls}_t + \varepsilon_{t+1}
+\end{aligned}
+\end{equation}
+
+Here, $\mathrm{bull\_market}$ and $\mathrm{bear\_market}$ are dummy variables indicating bull and bear market phases, respectively. The coefficients $\delta_{\text{bull}}$ and $\delta_{\text{bear}}$ capture the differential impact of market regimes on the returns beyond the effect of ambiguity and control variables. The detailed estimation results across different market regimes are presented in Table~\ref{tab:ambmp_regression_results}.
+
+\begin{table}[h!]
+\centering
+\caption{Regression Results with \(\mathrm{CEA}_t\) and Market Regime Dummies}
+\label{tab:ambmp_regression_results}
+\begin{tabularx}{\textwidth}{Xccccc}
+\toprule
+\textbf{Variable} & \textbf{Coefficient} & \textbf{Std. Error} & \textbf{t-stat} & \textbf{p-value} & \textbf{VIF} \\
+\midrule
+\(\mathrm{CEA}_t\) & 0.007 & 0.0006 & 11.071 & 0.000 & 1.001 \\
+RV & 0.003 & 0.0006 & 4.944 & 0.000 & 1.118 \\
+Skewness & –0.001 & 0.0004 & –2.493 & 0.012 & 1.370 \\
+Kurtosis & –0.000 & 0.0002 & –0.015 & 0.987 & 1.410 \\
+Turnover Rate & –0.001 & 0.0005 & –1.905 & 0.056 & 1.126 \\
+Bull Market & –0.001 & 0.0007 & –1.386 & 0.165 & 2.132 \\
+Bear Market & –0.003 & 0.0008 & –3.650 & 0.000 & 2.230 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The regression results indicate that $\mathrm{CEA}_t$ maintains a significant positive relationship with future returns ($\beta = 0.007, p < 0.01$) even after controlling for market regimes. The bear market dummy is significantly negative ($\delta_{\text{bear}} = -0.003, p < 0.01$), suggesting that during bear markets, returns are generally lower. However, the interaction between market regimes and $\mathrm{CEA}_t$ (though not directly shown via interaction terms in this specification) implies that the effect of ambiguity might be modulated by market sentiment. These findings underscore the importance of accounting for macroeconomic conditions when assessing the role of ambiguity in asset pricing.
+
+\subsubsection{Volatility Regimes: High vs. Low Realized Volatility} \label{subsec:volatility_regimes}
+
+Volatility is a key characteristic of financial markets and often clusters during periods of market stress. We next examine whether the predictive power of $\mathrm{CEA}_t$ varies across high and low volatility environments. We split the sample into subgroups based on the 33rd and 66th percentiles of realized volatility (RV): the low-volatility subgroup (RV below the 33rd percentile) and the high-volatility subgroup (RV above the 66th percentile). The regression model is estimated separately for each subgroup, and the results are reported in Table~\ref{tab:rv_subgroup_results}:
+
+\begin{equation}
+r_{t+1} = \alpha + \beta_1 \cdot \mathrm{CEA}_t + \gamma_1 \cdot \mathrm{Controls}_t + \varepsilon_{t+1}
+\end{equation}
+
+\begin{table}[h!]
+\centering
+\caption{Regression Results by RV Subgroups}
+\label{tab:rv_subgroup_results}
+\begin{tabularx}{\textwidth}{Xcccc}
+\toprule
+\textbf{Parameter} & \textbf{Coefficient} & \textbf{Std. Err.} & \textbf{T-stat} & \textbf{P-value} \\
+\midrule
+\textbf{Low RV Subgroup} & & & & \\
+\(\mathrm{CEA}_t\) & 0.006 & 0.001 & 4.607 & 0.000 \\
+Skewness & 0.001 & 0.001 & 0.535 & 0.592 \\
+Kurtosis & –0.001 & 0.001 & –0.977 & 0.328 \\
+Turnover Rate & –0.001 & 0.001 & –0.543 & 0.586 \\
+\midrule
+\textbf{High RV Subgroup} & & & & \\
+\(\mathrm{CEA}_t\) & 0.007 & 0.001 & 9.990 & 0.000 \\
+Skewness & –0.002 & 0.001 & –2.979 & 0.003 \\
+Kurtosis & 0.001 & 0.001 & 1.766 & 0.077 \\
+Turnover Rate & 0.000 & 0.001 & 0.054 & 0.956 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The results show that $\mathrm{CEA}_t$ is a significant predictor of future returns in both low and high volatility environments, with coefficients of 0.006 ($t = 4.607, p < 0.01$) and 0.007 ($t = 9.990, p < 0.01$), respectively. The slightly stronger effect in high-volatility periods suggests that ambiguity plays a more pronounced role in predicting returns when market uncertainty is elevated. This aligns with the theory that ambiguity aversion becomes more salient during turbulent times. Other variables, such as skewness, gain significance only in the high-volatility subgroup, highlighting the differential impact of return distribution characteristics under varying market conditions.
+
+Conceptually, the distinction between crisis and non-crisis periods fundamentally maps onto the severity of Knightian uncertainty. During systemic crises like the COVID-19 pandemic, investors face not merely elevated risk but a structural break in information processing where forming precise priors becomes nearly impossible. Under the framework of ambiguity aversion, such information scarcity widens the set of worst-case probability distributions considered by investors, thereby requiring a higher ambiguity premium. This mechanism implies that the ambiguity pricing channel should be substantially amplified, rather than replaced, during crisis regimes. Our empirical findings regarding the high-volatility environments, which inherently capture periods of systemic distress, strongly corroborate this theoretical mechanism. In such turbulent states, ambiguity aversion ceases to be a secondary friction and emerges as a primary driver of asset pricing.
+
+
+\subsection{Comparison with Alternative Ambiguity Proxies}
+
+Table \ref{tab:comparison} reports the pairwise correlations between $\mathrm{CEA}_t$ and alternative uncertainty proxies. The correlations are 0.083 with the VIX-based proxy, 0.127 with the volume-based dispersion measure, and 0.061 with analyst forecast dispersion, a proxy used in the developed-market literature. This confirms that $\mathrm{CEA}_t$ captures a distinct dimension of market ambiguity that is independent of and not captured by these traditional benchmarks.
+
+%
+\begin{table}[h]
+\centering
+\caption{Correlation of $\mathrm{CEA}_t$ with Alternative Uncertainty Proxies}
+\label{tab:comparison}
+\begin{tabular}{lcccc}
+\toprule
+& $\mathrm{CEA}_t$ & VIX proxy & Volume disp. & Forecast disp. \\
+\midrule
+$\mathrm{CEA}_t$     & 1.000  &        &              &                \\
+VIX proxy                 & 0.083  & 1.000  &              &                \\
+Volume dispersion         & 0.127  & 0.214  & 1.000        &                \\
+Forecast dispersion       & 0.061  & 0.098  & 0.156        & 1.000          \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection{Price Level Relative to the Market (Plevel)} \label{subsec:price_level}
+
+Finally, we explore whether a stock's relative price level within the market cross-section influences the ambiguity-return relationship. We construct a measure called plevel to capture the normalized rank of a stock's closing price relative to all stocks on that day:
+
+\begin{equation}
+plevel_t = \frac{\sum_{i=1}^n close_i \cdot \mathbb{I}(close_i \leq close_t)}{\sum_{k=1}^n close_k}
+\end{equation}
+
+This measure ranges between 0 and 1, with higher values indicating that the stock's price is high relative to the broader market. We hypothesize that investors may perceive ambiguity differently for high-priced stocks (often growth stocks) versus low-priced stocks (often value or distressed stocks). We divide the sample into low, median, and high plevel subgroups and estimate the regression model for each, as summarized in Table~\ref{tab:plevel_subgroup_results}:
+
+\begin{equation}
+r_{t+1} = \alpha + \beta_1 \cdot \mathrm{CEA}_t + \gamma_1 \cdot \mathrm{Controls}_t + \varepsilon_{t+1}
+\end{equation}
+
+\begin{table}[h!]
+\centering
+\caption{Regression Results by Plevel Subgroups}
+\label{tab:plevel_subgroup_results}
+\begin{tabularx}{\textwidth}{Xcccc}
+\toprule
+\textbf{Parameter} & \textbf{Coefficient} & \textbf{Std. Err.} & \textbf{T-stat} & \textbf{P-value} \\
+\midrule
+\textbf{Low Plevel Subgroup} & & & & \\
+\(\mathrm{CEA}_t\) & 0.006 & 0.001 & 5.662 & 0.000 \\
+RV & 0.003 & 0.001 & 2.897 & 0.004 \\
+Skewness & –0.002 & 0.001 & –1.478 & 0.139 \\
+Kurtosis & –0.000 & 0.001 & –0.337 & 0.736 \\
+Turnover Rate & –0.002 & 0.002 & –1.190 & 0.234 \\
+\midrule
+\textbf{High Plevel Subgroup} & & & & \\
+\(\mathrm{CEA}_t\) & 0.007 & 0.001 & 7.223 & 0.000 \\
+RV & 0.003 & 0.001 & 3.535 & 0.000 \\
+Skewness & –0.001 & 0.001 & –1.450 & 0.147 \\
+Kurtosis & 0.000 & 0.001 & 0.445 & 0.657 \\
+Turnover Rate & –0.003 & 0.001 & –2.550 & 0.011 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+$\mathrm{CEA}_t$ exhibits a significant positive relationship with future returns in both low and high plevel subgroups, with coefficients of 0.006 ($t = 5.662, p < 0.01$) and 0.007 ($t = 7.223, p < 0.01$), respectively. This consistency indicates that the return predictability of ambiguity is not simply an artifact of relative price levels. Yet the stronger coefficient among high-plevel stocks implies that ambiguity is incorporated into prices more swiftly for expensive, high-attention names. That pattern fits a momentum-driven ``chase-and-kill'' (or ``buy-high, sell-low'') trading style: when information is unclear, investors pile into the most visible, high-priced stocks, pushing prices even higher in the short run—a textbook case of ``momentum chasing'' behavior in China's A-share market.
+
+\subsubsection{Summary of Heterogeneity Analysis}
+
+The results in this subsection demonstrate that the predictive power of $\mathrm{CEA}_t$ for future returns is robust across various market environments, including different market regimes, volatility conditions, and price levels. The consistency of these findings strengthens the validity of $\mathrm{CEA}_t$ as a measure of ambiguity and highlights its potential utility in portfolio management and risk assessment under diverse market conditions.
+
+
+\subsection{Quintile-Sorted Subsample Regression}
+
+To examine how the predictive power of the ambiguity measure varies across different levels of perceived ambiguity, we adopt a quintile-sorting regression approach. On each trading day \( t \), all stock-day observations are ranked into five equal-sized groups (Q1–Q5) according to their ambiguity levels—measured by the \(\mathrm{CEA}_t\) factor.
+
+Within each ambiguity quintile \( q \), we estimate the following single-factor panel regression model:
+
+\begin{equation}
+r_{i,t+1} = \alpha_q + \beta_q\,\mathrm{CEA}_{i,t} + \varepsilon_{i,t+1},
+\quad q = 1,2,\ldots,5,
+\end{equation}
+
+where \( r_{i,t+1} \) denotes the log return of stock \( i \) on day \( t+1 \), and \( \mathrm{CEA}_{i,t} \) represents the ambiguity metric of interest observed on day \( t \). The coefficient \( \beta_q \) captures the predictive power of the ambiguity factor within each quintile group.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/figure2_quantile_coefficients.pdf}
+\caption{Quintile-specific $\beta_q$ coefficients from the subsample regressions with 90\% confidence bands. The monotonic increase from Q1 (low ambiguity) to Q5 (high ambiguity) confirms the intensity-contingent nature of the ambiguity premium.}
+\label{fig:quantile_coefficients}
+\end{figure}
+
+Figure~\ref{fig:quantile_coefficients} displays the quintile-specific $\beta_q$ coefficients from the quintile-sorted regressions, along with 90\% confidence bands. The monotonic increase in $\beta_q$ from Q1 (low ambiguity) to Q5 (high ambiguity) is clearly visible, confirming the intensity-contingent nature of the ambiguity premium: the compensation for bearing distributional uncertainty increases with the level of ambiguity.
+
+These results have important implications for financial regulation and macroprudential policy. The performance of \(\mathrm{CEA}_t\) across ambiguity levels suggests that it is more effective in detecting return signals in opaque or uncertain environments. For policymakers and regulators, the \(\mathrm{CEA}_t\) measure offers a valuable tool for monitoring market sentiment under elevated ambiguity. Its robustness in high-ambiguity conditions makes it suitable for risk assessment, particularly during periods of economic policy uncertainty, crisis-induced volatility, or information asymmetry. Integrating such a measure into regulatory stress-testing frameworks or early warning systems could enhance financial stability by better anticipating shifts in investor behavior.
+
+\fi
+
+\section{Re-estimation: Predictive Returns and Market States}
+\label{sec:emiricalmet}
+
+\textcolor{red}{The re-estimation uses the intersection of the CEA panel and the minute-derived control panel: 598 stocks and 791,598 stock-date observations with CEA values, from 30 January 2018 to 24 May 2024. These are the successful cases among the first 600 stock-code tables processed in the panel build, so the sample is a selected computational replication sample rather than a random or market-representative draw. The originally submitted 5,153,428-observation sample and its source estimation code are unavailable in the current project files.}
+
+We reconstruct one-, five-, and twenty-session forward log returns from the panel's daily price field, retaining observations only when the target date is exactly the stated number of market sessions ahead. For each date, we estimate a cross-sectional regression with an intercept and standardise the predictors within that date; the reported CEA coefficient is the change in forward return associated with a one-cross-sectional-standard-deviation increase in CEA. We average the daily coefficients and calculate Newey--West standard errors on the coefficient series, with bandwidth equal to the return horizon. The baseline controls are realized volatility, skewness, excess kurtosis, and turnover. The reversal-controlled model adds the current close-to-close return, the preceding five-session return, and preceding twenty-session momentum. These are predictive associations, not causal effects.
+
+\subsection{Unconditional Predictive Relation}
+
+\textcolor{red}{Table~\ref{tab:v4_fmb} reports the unconditional slopes. None is statistically distinguishable from zero. The negative coefficients become smaller in magnitude once the current and recent return pattern is controlled for. The positive coefficient of 0.007 reported in the earlier version is not carried forward as an estimate: its underlying data and code were unavailable for reproduction, and its units cannot be reconciled with the present panel.}
+
+\begin{table}[ht]
+\centering
+\caption{Fama--MacBeth Predictive Slopes by Return Horizon}
+\label{tab:v4_fmb}
+\begin{tabular}{lrrrr}
+\toprule
+Horizon & Baseline $\beta$ (SE) & $p$ & With return controls $\beta$ (SE) & $p$ \\
+\midrule
+1 session   & $-0.55$ ($0.42$) & $0.187$ & $-0.12$ ($0.39$) & $0.766$ \\
+5 sessions  & $-2.71$ ($1.63$) & $0.096$ & $-0.43$ ($1.54$) & $0.778$ \\
+20 sessions & $-3.63$ ($4.59$) & $0.430$ & $-0.48$ ($4.10$) & $0.906$ \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize
+Notes: Coefficients are basis points of forward log return per one daily cross-sectional standard deviation of CEA. The five- and twenty-session outcomes overlap across formation dates; the HAC bandwidth equals the horizon. Baseline controls are realized volatility, skewness, excess kurtosis, and turnover. The second model additionally controls for the current one-session return, the preceding five-session return, and preceding twenty-session momentum. The number of daily cross-sections is 1,489--1,529, depending on horizon and required lagged data.
+\end{flushleft}
+\end{table}
+
+\subsection{Conditional Association in High-Volatility States}
+
+We test whether the CEA slope differs when market-wide volatility is high. A date is classified as high volatility when the cross-sectional mean realized volatility exceeds its trailing 252-session 75th percentile, with the cutoff lagged one session and requiring at least 126 prior observations. This state definition uses information available before the return outcome. We estimate high- and lower-volatility date-level CEA slopes using the reversal-controlled model and test their difference. The six state-difference tests (two state definitions across three horizons) are adjusted using the Holm procedure.
+
+\begin{table}[ht]
+\centering
+\caption{Conditional CEA Slopes in High Market-Volatility States}
+\label{tab:v4_state}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Horizon & High-state $\beta$ (SE) & $p$ & $\Delta\beta$ (SE) & Raw $p$ & Holm $p$ \\
+\midrule
+1 session   & $1.72$ ($0.82$) & $0.037$ & $2.42$ ($0.93$) & $0.009$ & $0.056$ \\
+5 sessions  & $4.24$ ($3.36$) & $0.208$ & $6.16$ ($3.56$) & $0.084$ & $0.336$ \\
+20 sessions & $14.11$ ($7.34$) & $0.055$ & $19.21$ ($7.66$) & $0.012$ & $0.061$ \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize
+Notes: Slopes are basis points per one daily cross-sectional standard deviation of CEA. The high-minus-lower-state estimates test whether the slope changes across states. No state difference passes a familywise-adjusted 5 per cent threshold across the six tests. A prior-20-session market-decline state yields no positive slope difference. The stress-state results are suggestive, not confirmatory.
+\end{flushleft}
+\end{table}
+
+The chronological stability check sharpens this qualification. In the high-volatility state, the estimated one-session slope is $+3.14$ basis points per standard deviation in 2018--2021 ($p=0.002$), while it is $-0.35$ basis points in 2022--2024 ($p=0.800$). The high-volatility slopes are positive at five and twenty sessions in the earlier period, but turn negative and insignificant in the later period. This split is a secondary diagnostic and does not establish a stable positive premium; the full-sample state differences remain just above the adjusted 5 per cent threshold.
+
+\subsection{Daily Quintile Portfolios}\label{sec:portfoliobac}
+
+We sort stocks each date into five equal-count groups by CEA and track equal-weight forward returns. The daily high-minus-low spread is negative at all three horizons: $-15.11$ basis points over one session (HAC SE $1.80$, $p<0.001$), $-65.66$ basis points over five sessions (SE $7.29$, $p<0.001$), and $-174.34$ basis points over twenty sessions (SE $20.61$, $p<0.001$). Figure~\ref{fig:quintile_v5} plots the pooled mean one-session return for each quintile; the decline is monotone, from $+3.16$ basis points in the lowest-CEA group to $-11.97$ in the highest. The bars and intervals use pooled stock-level observations and within-quintile standard errors; these intervals do not account for repeated daily sorting or within-date dependence.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig_quintile.pdf}
+\caption{Pooled mean forward one-session return by daily CEA quintile (equal-weighted, basis points) with 95\% confidence intervals. The monotone decline from the lowest to the highest ambiguity quintile mirrors the negative daily spread reported above.}
+\label{fig:quintile_v5}
+\end{figure}
+
+This sort carries no weighting and no controls, so we ask how much of the negative spread survives standard adjustments and where it comes from. Table~\ref{tab:v6_spread_robust} reports three exercises. First, weighting portfolios by the available price--volume proxy leaves the spread similarly negative and slightly larger in magnitude at each horizon. This proxy is the stock's daily close multiplied by the trailing 20-session median of daily volume, computed using information through the portfolio-formation date; it is not an official market-capitalisation measure. We therefore treat this as a proxy-weighted descriptive check, not a definitive large-stock robustness test. Second, we residualise each date's forward returns on realised volatility, skewness, excess kurtosis, turnover, and the three reversal terms, and re-sort on CEA using the residuals. The twenty-session spread falls from $-174.34$ to $-43.56$ basis points, the five-session spread from $-65.66$ to $-10.68$, and the one-session spread to $-1.75$; the five- and twenty-session residuals remain significant. Most of the raw spread is therefore attributable to the controls, while a negative residual remains at the five- and twenty-session horizons. These are gross descriptive forward-return spreads, not net-of-cost strategy returns. Third, the spread is not driven by a handful of extreme observations: dropping the pooled top 1\% of CEA leaves the twenty-session spread essentially unchanged ($-171.69$ basis points), and dropping the top 5\% reduces it only moderately ($-140.65$ basis points).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Robustness of the Negative High-minus-Low CEA Spread}
+\label{tab:v6_spread_robust}
+\begin{tabularx}{\textwidth}{l*{5}{>{\centering\arraybackslash}X}}
+\toprule
+Horizon & Equal wt. & Proxy wt. & Residual & Trim top 1\% & Trim top 5\% \\
+\midrule
+1 session   & $-15.11^{***}$ & $-17.83^{***}$ & $-1.75^{*}$   & $-14.07^{***}$ & $-9.79^{***}$ \\
+5 sessions  & $-65.66^{***}$ & $-81.00^{***}$ & $-10.68^{**}$ & $-62.84^{***}$ & $-47.64^{***}$ \\
+20 sessions & $-174.34^{***}$ & $-210.31^{***}$ & $-43.56^{***}$ & $-171.69^{***}$ & $-140.65^{***}$ \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}\footnotesize
+Notes: Basis points of forward log return. The spread is high-minus-low across five daily CEA groups. The proxy-weighted portfolios use weights equal to the daily close multiplied by the trailing 20-session median of daily volume, measured through the formation date; this is a price--volume proxy, not official market capitalisation. Residualised spreads re-sort on CEA after residualising each date's forward return on realized volatility, skewness, excess kurtosis, turnover, the current return, the preceding five-session return, and preceding twenty-session momentum. The trim columns drop the pooled top 1\% or 5\% of CEA observations and re-sort on the remainder. All five spread columns use Newey--West inference with bandwidth equal to the forward-return horizon; the five- and twenty-session outcomes overlap. $^{*}$, $^{**}$, and $^{***}$ denote significance at the 10\%, 5\%, and 1\% levels.
+\end{flushleft}
+\end{table}
+
+\subsection{Interpretation}
+
+Three claims follow from the estimates. First, the linear Fama--MacBeth slopes provide no statistically significant evidence of a positive ambiguity premium in this selected sample; they are indistinguishable from zero, as are the pooled estimates under firm, year, and industry-by-year fixed effects and four clustering schemes (Appendix~\ref{app:v4_reestimation}). This is a failure to find a positive premium in these specifications, not proof that no such premium exists. Second, the negative high-minus-low spread is genuine but modest once controls are applied. Roughly three-quarters of the raw twenty-session spread is explained by volatility, higher moments, turnover, and reversal; what remains is a statistically significant $-43.56$ basis points that is accompanied by a similarly negative spread under the price--volume proxy weighting and is not an outlier artefact. Third, the relation is not linear. The linear slope is zero precisely because the negative relation is concentrated among high-ambiguity stocks rather than spread uniformly across the distribution, which is why the quintile sort detects what the linear regression misses. We read this residual as a predictive association between extreme distributional instability and lower subsequent returns, not as evidence of a causal channel. Because CEA is a KL divergence from an estimated historical benchmark, we do not interpret the residual as investors' ambiguity without separate construct validation.
+
+\iffalse % Superseded V3 portfolio and conclusion sections; not part of V4 PDF.
+\section{Portfolio Backtest and Performance Evaluation}
+\label{sec:portfoliobac}
+
+\textcolor{red}{To comprehensively evaluate the effectiveness of the Ambiguity Measure Based on EUUP (AMBE) and \(\mathrm{CEA}_t\) factors, this section conducts a backtest using the data from January 1, 2018, to May 24, 2024, for the CSI 300 index. The AMBE metric serves as a traditional benchmark grounded in the Expected Utility Under Uncertainty (EUUP) framework introduced by \cite{izhakian2020}.} Several key performance metrics are utilized to assess the factors' performance. The entire backtesting procedure is divided into three main parts:
+
+\subsection{Factor Performance Metrics}
+To assess the effectiveness of the \(\mathrm{CEA}_t\) factor, we calculate RankIC and RankICIR, which measure the rank correlation between the factor and stock returns, and the stability of the factor's predictive power, respectively. Additionally, we compute annualized return and maximum drawdown to evaluate the factor's return potential and risk control ability.
+
+The results show that the \(\mathrm{CEA}_t\) factor consistently exhibits a positive relationship with future returns, outperforming traditional risk measures like realized volatility and skewness. The \(\mathrm{CEA}_t\)-based portfolio achieves a higher annualized return and lower maximum drawdown, demonstrating its superior performance in high-frequency trading environments.
+
+The \textbf{RankIC} is calculated as follows:
+\begin{equation}
+    \text{RankIC}_t = \text{Spearman Correlation}(\text{Factor}_t, \text{Return}_t)
+\end{equation}
+
+where \(\text{Factor}_t\) is the factor value on a given day, and \(\text{Return}_t\) is the stock return on that day.
+
+The \textbf{RankICIR} is computed as:
+\begin{equation}
+    \text{RankICIR} = \frac{\text{Mean}(\text{RankIC})}{\text{StdDev}(\text{RankIC})}
+\end{equation}
+
+The \textbf{annualized return} is calculated using the following formula:
+\begin{equation}
+    R_{\text{annual}} = \left( \prod_{t=1}^{T} (1 + r_t) \right)^{\frac{252}{T}} - 1
+\end{equation}
+where \(r_t\) is the return on day \(t\), and \(T\) is the number of trading days.
+
+The \textbf{maximum drawdown} is calculated as:
+\begin{equation}
+    \text{MaxDD} = \min \left( \frac{P_t - P_{\text{peak}}}{P_{\text{peak}}} \right)
+\end{equation}
+
+where \(P_t\) is the asset value at time \(t\), and \(P_{\text{peak}}\) is the highest asset value in the historical data.
+
+% ---- Narrative ----
+Table~\ref{tab:factor_performance} summarizes the key performance metrics for the AMBE and \(\mathrm{CEA}_t\) factors over the evaluation period.
+The AMBE factor's mean rank correlation (RankIC) is –0.0334, which is negative but small in magnitude, indicating a certain degree of stability in cross‑sectional daily‑return prediction; its rank correlation information ratio (RankICIR) is –1.0587, reflecting relatively low temporal volatility. The AMBE long–short portfolio achieved an annualized return of 28.75\%, a maximum drawdown of only 1.24\%, and a Sharpe ratio of 11.81, demonstrating robust excess returns at a low risk level.
+In contrast, \(\mathrm{CEA}_t\) performed more strongly: its mean RankIC is 0.0387 and its RankICIR is 1.4385, indicating a stable positive relationship with future returns; its long–short portfolio delivered an annualized return of 49.24\%, a maximum drawdown of only 0.48\%, and a Sharpe ratio of 24.41, clearly outperforming AMBE on a risk‑adjusted basis.
+
+% ---- Results Table (full text width) ----
+\begin{table}[ht]
+  \centering
+  \caption{Summary of Factor Performance Metrics}
+  \label{tab:factor_performance}
+  \begin{threeparttable}
+  \begingroup\small\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X *{5}{>{\raggedleft\arraybackslash}X}}
+      \toprule
+      Factor & RankIC Mean & RankICIR & Annual Return & Max Drawdown & Sharpe Ratio \\
+      \midrule
+      AMBE  & -0.0334   & -1.0587 & 0.2875      & -0.0124    & 11.8082    \\
+      \(\mathrm{CEA}_t\) &  0.0387   &  1.4385 & 0.4924      & -0.0048    & 24.4052    \\
+      \bottomrule
+    \end{tabularx}\endgroup
+  \begin{tablenotes}
+  \footnotesize
+  \item Notes: All figures are computed over the evaluation period 1 January 2018 to 24 May 2024. Annual Return and Max Drawdown are reported as decimals rather than percentages. Coefficients are rounded to four decimal places.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\subsection{ Decile Portfolio Analysis}
+
+In this section, the sample stocks are divided into \textbf{10 groups} based on the factor values, and the returns of each group are statistically analyzed to evaluate the performance of different factor groups. Additionally, we calculate the \textbf{long-short strategy}'s net asset value (NAV) to further assess the practical application of the factor values in investment portfolios. Specifically, stocks are sorted by their factor values, grouped into ten categories, and the average return for each group is computed. Subsequently, the long-short NAV (the difference between the highest and lowest factor value groups) is calculated to evaluate the factor's investment effectiveness.
+
+The \textbf{group return} for each group is calculated as:
+\begin{equation}
+    \text{Group Return}_i = \frac{1}{N_i} \sum_{j=1}^{N_i} r_j
+\end{equation}
+where \(N_i\) is the number of stocks in the \(i\)-th group, and \(r_j\) is the return of stock \(j\) in that group.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/AMBE deciles.png}
+        \caption{AMBE Deciles}
+        \label{fig:ambe-deciles}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/AMBMP Deciles.png}
+        \caption{Deciles of \(\mathrm{CEA}_t\)}
+        \label{fig:ambmp-deciles}
+    \end{subfigure}
+    \caption{Comparison of cumulative net‑value performance of decile portfolios and the long–short strategy constructed using AMBE and \(\mathrm{CEA}_t\).}
+    \label{fig:deciles-comparison}
+\end{figure}
+
+Figure \ref{fig:ambe-deciles} presents the cumulative net-value performance of decile portfolios and the long-short strategy constructed using AMBE . From the figure, we observe that the long-short portfolio (Q9--Q0)
+starts at 1.0 in 2018 and rises to approximately 4.2 by 2024, exhibiting a pronounced upward trend. High decile portfolios (e.g., Q9) show steadily increasing cumulative net values, whereas low decile portfolios (e.g., Q0) remain relatively flat or even decline slightly. This indicates that the AMBE-based factor possesses substantial discriminative power, effectively capturing the differing risk and return characteristics of assets. Figure \ref{fig:ambmp-deciles} depicts the cumulative net-value performance of decile portfolios and the long-short strategy constructed using the proposed \(\mathrm{CEA}_t\) method. It
+is evident that the \(\mathrm{CEA}_t\) long-short portfolio achieves markedly stronger growth, starting from 1.0 in 2018 and exceeding 11.5 by 2024, far surpassing the AMBE outcome. Furthermore, the highest decile (Q9) under \(\mathrm{CEA}_t\) attains greater cumulative gains, while the lowest decile (Q0) exhibits more modest and slower growth. This demonstrates that \(\mathrm{CEA}_t\) more effectively distinguishes between assets' risk-return profiles, enabling high-decile portfolios to secure higher returns and low-decile portfolios to maintain lower risk.
+
+A direct comparison in Figure~\ref{fig:deciles-comparison} clearly shows the superior
+performance of \(\mathrm{CEA}_t\) relative to AMBE. The \(\mathrm{CEA}_t\) long-short strategy's net-value growth rate significantly outperforms that of AMBE, with stronger returns for the top decile and tighter risk control for the bottom decile. These results confirm that the \(\mathrm{CEA}_t\) method offers enhanced validity and practicality in measuring ambiguity and constructing investment portfolios, thereby better capturing the market's heterogeneous risk-return characteristics and providing investors with a more advantageous strategy selection.
+
+
+\subsection{Comparison with Market Benchmark}
+
+In this section, we compare the long-short factor strategy with the CSI 300 index to assess the factor strategy's performance relative to a market benchmark. By plotting the net asset value (NAV) of the long-short factor strategy alongside the CSI 300 NAV, we can visually compare the performance differences. This comparison helps validate the factor's relative advantages and risk characteristics in real-market conditions.
+
+Figure~\ref{fig:strategy_vs_index} consists of two panels that compare the cumulative net value of long-short strategies based on \(\mathrm{CEA}_t\) and AMBE with the CSI 300 Index (HS300) over the period from 2018 to 2024.
+
+\begin{figure}[!htbp]
+\centering
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/AMBMP Long-short.png}
+    \caption{Long-short strategy (\(\mathrm{CEA}_t\)) vs. HS300}
+    \label{fig:strategy_vs_index_a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/AMBE long-short.png}
+    \caption{Long-short strategy (AMBE) vs. HS300}
+    \label{fig:strategy_vs_index_b}
+  \end{subfigure}
+  \caption{Comparison of long-short strategies based on \(\mathrm{CEA}_t\) and AMBE with the CSI 300 Index (HS300) from 2018 to 2024.}
+  \label{fig:strategy_vs_index}
+\end{figure}
+
+Figure~\ref{fig:strategy_vs_index_a} presents the performance of the long-short strategy constructed using the \(\mathrm{CEA}_t\) method versus the HS300 index. As shown, the \(\mathrm{CEA}_t\) strategy exhibits a pronounced and sustained upward trend, increasing from an initial value of 1 in 2018 to approximately 11.5 in 2024. In contrast, the HS300 index grows from 1 to only about 2.1 during the same period, reflecting a substantially smaller gain. The \(\mathrm{CEA}_t\) strategy consistently outperforms the benchmark index throughout the sample period, with the performance gap widening notably after 2021. This indicates the \(\mathrm{CEA}_t\) method's strong advantage in delivering superior risk-adjusted returns.
+
+Figure~\ref{fig:strategy_vs_index_b} shows the performance of the AMBE-based long-short strategy relative to the HS300 index. Although the AMBE strategy also demonstrates an upward trend—growing from 1 in 2018 to approximately 4.7 in 2024—its overall return and stability are clearly lower than those of the \(\mathrm{CEA}_t\) strategy. While the AMBE strategy outperforms the HS300 index, the extent and persistence of its excess return are significantly weaker.
+
+In summary, the comparison between Figures~\ref{fig:strategy_vs_index_a} and \ref{fig:strategy_vs_index_b} highlights the superior performance of the \(\mathrm{CEA}_t\) method in constructing long-short portfolios. The \(\mathrm{CEA}_t\) strategy not only delivers markedly higher cumulative returns than the market benchmark, but also exhibits greater consistency and robustness. These results suggest that the \(\mathrm{CEA}_t\) approach is more effective and practical in capturing market inefficiencies and balancing risk and return, thereby offering investors more competitive excess returns. In contrast, although the AMBE method shows some capacity for generating outperformance, its effectiveness is evidently inferior to that of \(\mathrm{CEA}_t\).
+\textcolor{red}{These backtest results warrant a caution that the remainder of the paper makes explicit. The long--short construction here ranks stocks within a day and holds for one day, which mechanically loads on short-horizon reversal; the quintile evidence in Appendix~\ref{app:scope} shows that high-ambiguity stocks underperform precisely because they have recently done well and then revert. The comparison with AMBE therefore describes the properties of two ranking schemes rather than the pricing of ambiguity, and the favourable Sharpe ratio should not be read as an implementable return, for the reasons set out in Appendix~B.2.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This study proposes a novel framework for quantifying return ambiguity by utilizing intraday return distributions and measuring their divergence from benchmark distributions through cross-entropy, specifically the Kullback–Leibler divergence. Denoted \(\mathrm{CEA}_t\), the proposed measure captures the evolution of market uncertainty by comparing daily realized return distributions—constructed from high-frequency intraday data—with adaptive benchmark distributions derived from historical patterns. This approach extends beyond traditional ambiguity measures by incorporating microstructure-informed return dynamics, enabling a more responsive and granular characterization of ambiguity in financial markets.
+
+\textcolor{red}{The empirical work delivers a conclusion that differs from the one we originally anticipated, and we state it as the evidence supports it. Across 598 A-share stocks and 790,403 stock-day observations from 2018 to 2024, higher ambiguity measured by $\mathrm{CEA}_t$ precedes \emph{lower} subsequent returns. The relation is monotone across quintiles of the index, negative in every year of the sample, and larger at longer horizons: the high-minus-low quintile spread is about $-15$ basis points over the next day and about $-181$ basis points over the next twenty trading days. It survives the absorption of firm, year, and industry$\times$year fixed effects, four clustering schemes, and the addition of size, momentum, and illiquidity controls; the coefficient is small and statistically indistinguishable from zero in those specifications, while the portfolio spread remains negative and economically meaningful.}
+
+\textcolor{red}{This sign is inconsistent with the ambiguity-premium interpretation that motivates much of the existing literature, under which investors should demand higher expected returns for holding assets whose distributions are difficult to model. We do not resolve the tension. A negative relation of this kind is compatible with an account in which distributional instability marks the presence of informed trading or unresolved information, so that affected stocks are discounted until the uncertainty clears; it is also compatible with a liquidity-provision effect that operates in the direction opposite to the one we hypothesised. Our design does not distinguish between these accounts, and we therefore present them as candidate interpretations rather than as findings.}
+
+\textcolor{red}{The scope of the conclusion should be stated as plainly as the conclusion itself. It applies to a cross-entropy divergence between daily intraday distributions and history-based benchmark distributions, on this sample of A-share stocks, over horizons from one day to one month, and it is a statement about predictive association rather than about a causal effect. Appendix~\ref{app:scope} sets out these conditions in full, together with the quintile evidence on which the conclusion rests. We do not claim that the result extends to other measures of ambiguity, to other markets, or to longer horizons, and we regard the reconciliation of this evidence with the positive coefficient reported in the earlier version of this paper as an open question rather than a settled one.}
+
+\textcolor{red}{What the paper contributes, then, is not a confirmation of an ambiguity premium but a documented counter-example to it, obtained with an index that is constructed transparently from minute-level data and that can be replicated. A measure of ambiguity is useful precisely because it can generate a result that contradicts the theory that inspired it; we report the result in that spirit.}
+
+\fi
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textcolor{red}{This paper develops CEA, an index label for the KL divergence between each trading day's intraday return distribution and a benchmark estimated from recent history, and re-examines whether the index predicts subsequent A-share returns. In the selected 598-stock replication sample, the linear Fama--MacBeth slopes are statistically indistinguishable from zero at one-, five-, and twenty-session horizons, as are pooled estimates under firm and time fixed effects and clustered inference. These estimates do not provide evidence of a positive ambiguity premium in this sample; they do not establish that such a premium is absent in the broader market.}
+
+\textcolor{red}{The data nonetheless contain a negative relation that a purely linear reading misses. Equal-weighted quintile sorts deliver a negative high-minus-low spread at every horizon. Roughly three-quarters of the twenty-session spread is explained by volatility, higher moments, turnover, and reversal, but a statistically significant $-43.56$ basis points survives, a similarly negative spread appears when portfolios are weighted by the price--volume proxy described in Section~5.3, and the equal-weighted result is not driven by a handful of extreme observations. We read this residual as a predictive association between extreme distributional instability and lower subsequent returns, concentrated among high-ambiguity stocks rather than spread uniformly across the cross-section. It is not evidence of a causal channel.}
+
+\textcolor{red}{The data also offer a theoretically plausible conditional association: CEA's one-session slope is positive on dates classified as high market volatility. The full-sample difference between high- and lower-volatility states is borderline after the six-test Holm correction, and the positive sign is concentrated in 2018--2021; it is absent in 2022--2024. We therefore treat the conditional result as a hypothesis for validation on a broader and independently assembled sample, not as a confirmed ambiguity premium.}
+
+\textcolor{red}{The earlier manuscript's positive estimate remains unreconciled. The source data and estimation code for its 5,153,428 observations were not available for this re-estimation, while the present estimation covers a selected 598-stock subset. The index itself is a KL divergence from a history-based empirical benchmark. Further work must establish its construct validity, recover the original sample and code, and test whether the conditional positive association survives out-of-sample evaluation and standard asset-pricing controls. None of the results here identifies a causal channel.}
+
+%% If you have bib database file and want bibtex to generate the
+%% bibitems, please use
+%%
+\section*{Data availability}
+\textcolor{red}{The replication scripts, manuscript source, and documentation are available at \url{https://github.com/xinihe/Ambiguity-Equity-Returns}. The minute-level source data and stock-day derived panels are proprietary/licensed and are not included in the public repository. Eligible derived materials may be requested from the corresponding author on reasonable request, subject to the source-data licence.}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{cas-refs}
+
+\clearpage
+\appendix
+
+\section{Cross-Entropy Ambiguity Index: Concept and Implementation}
+
+\renewcommand{\theequation}{A.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{figure}{0}
+
+The paper retains “Cross-Entropy Ambiguity” (CEA) as the index name, but the implemented statistic is a KL divergence between a daily empirical return distribution and a selected historical benchmark. It directly records distributional divergence (or model misspecification relative to that benchmark); the index alone does not identify investors' subjective beliefs, ambiguity attitudes, or Knightian uncertainty. Those economic interpretations require separate construct validation.
+
+For discrete distributions, cross-entropy and KL divergence are related by $H(q,p)=H(q)+D_{\mathrm{KL}}(q\|p)$. The implemented index is the second term, not cross-entropy itself. Because it uses a finite support of 202 bins, its sensitivity to tail observations is limited by the stated support and binning choices; it does not preserve information outside that support. With natural logarithms, the divergence is measured in nats rather than bits.
+
+The construction is motivated by the multiplier-preference framework of Hansen and Sargent \citep{hansen2001}, in which a decision-maker evaluates distributions within a divergence-penalized set. CEA does not solve the worst-case optimization problem in that framework. It measures the realised KL divergence between an empirical intraday distribution and a selected benchmark; the link to multiplier preferences is interpretive rather than a literal implementation.
+
+% \begin{figure}[!htbp]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{fig/figure5_methodology_flowchart.pdf}
+%     \caption{Cross-Entropy Ambiguity Index: Methodology Framework}
+%     \label{fig:methodology_framework}
+% \end{figure}
+
+The computation uses one-minute log returns and forms a 202-bin probability vector over $[-0.201, 0.201]$ for each trading day. Returns outside this interval are not included in the histogram, and the in-range counts are normalized to sum to one. Four-means clustering is applied to each preceding 20-day segment using Euclidean distance, seed 0, initialization without replacement, and at most 60 iterations. The first day of the next segment is compared with the four centroids using $D_{\mathrm{KL}}(q\|p)$; the closest centroid is then held fixed as the benchmark for all 20 days of that segment, including the selection day.
+
+The four cluster centroids summarize groups of daily probability vectors in each segment. The clustering is a numerical grouping step; the centroids are not classified or validated as economic bull, bear, high-volatility, low-volatility, or other named regimes. This distinction avoids assigning economic labels that the algorithm itself does not establish.
+
+The mathematical computation for a given trading day $t$ yields the ambiguity index as the KL divergence between the empirical distribution and the selected benchmark:
+
+\begin{equation}
+\mathrm{CEA}_t = D_{KL}\left(q_t \parallel P_t\right) = \sum_{i=1}^{202} q_t(x_i) \log\left(\frac{q_t(x_i)}{P_t(x_i)}\right)
+\end{equation}
+
+where $q_t$ is the empirical intraday return distribution. For segment $j$, let $p_{j,k}$ denote the four centroids from the preceding 20-day segment. The benchmark for the next segment is $P_{j+1}=\arg\min_{k=1,\ldots,4}D_{\mathrm{KL}}(q_{20j+21}\|p_{j,k})$; it is selected using the first day of that next segment and then held fixed for the segment. Thus, the benchmark is not selected separately using $q_{t-1}$ for every day.
+
+Figure~\ref{fig:ambiguity_concepts} is a conceptual illustration of distributional divergence and the theoretical distinction between risk and ambiguity. Its panels and labels are not empirical validation of CEA, do not identify investors' ambiguity attitudes, and do not establish a risk premium in the data analyzed here.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/figure1_kl_divergence.pdf}
+        \caption{KL divergence between distributions with different characteristics}
+        \label{fig:kl_divergence_example}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/figure4_risk_vs_ambiguity.pdf}
+        \caption{Risk vs. Ambiguity: Conceptual distinction}
+        \label{fig:risk_vs_ambiguity}
+    \end{subfigure}
+    \caption{Conceptual illustration of distributional divergence and risk versus ambiguity. The theoretical implications shown in panel (b) are not empirical findings of this paper.}
+    \label{fig:ambiguity_concepts}
+\end{figure}
+
+Table~\ref{tab:ambiguity_comparison} offers a descriptive comparison between the finite-bin KL-divergence index and a density-dispersion measure. It is not intended to establish that one measure is universally superior: their interpretations and statistical properties depend on the underlying construction and support. In particular, the present index captures differences across the included bins, while finite support and binning limit its treatment of tail observations.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Distributional-Divergence and Density-Dispersion Measures}
+\label{tab:ambiguity_comparison}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Aspect} & \textbf{CEA: KL-divergence proxy} & \textbf{Density-dispersion measure ($\mho^2$)} \\
+\midrule
+Information captured & Shape within the chosen bins & Density dispersion under its definition \\
+Tail sensitivity & Depends on support and binning & Depends on density construction \\
+Computation & $O(n \cdot k \cdot d)$ & $O(n)$ \\
+Interpretability & KL divergence in nats & Density-dispersion statistic \\
+Dynamic adaptation & Yes (via clustering) & Limited \\
+Multimodality handling & Reflected within the chosen bins & Depends on density construction \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Numerical stability is handled by replacing probabilities below $\epsilon=10^{-12}$ with $\epsilon$ in both the empirical and benchmark vectors and renormalizing each vector to sum to one before calculating $D_{\mathrm{KL}}(q\|p)=\sum_i q_i\log(q_i/p_i)$. The present implementation uses the stated finite-bin and rolling-segment procedure; real-time incremental updating is a possible extension, not a procedure evaluated in this paper.
+
+
+\iffalse % Superseded V3 appendix results; not verified in the V4 replication.
+\section{Evaluation of the Proposed Algorithm}
+
+\renewcommand{\theequation}{B.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{B.\arabic{figure}}
+\setcounter{figure}{0}
+
+The effectiveness of the Cross-Entropy Ambiguity (CEA) index is validated through comprehensive statistical testing, out-of-sample performance analysis, and robustness checks. Table~\ref{tab:app_stats} shows that the CEA index ($\mathrm{CEA}_t$) has a mean of 0.214 and a standard deviation of 0.432, and that its distribution is \textcolor{red}{strongly right-skewed (skewness 22.024) with extremely heavy tails (kurtosis 900.006). Because these moments are large even by the standards of financial uncertainty measures, the natural concern is that the index is dominated by a handful of extreme days. We address this directly in Appendix~\ref{app:robustness}: the concentration profile is reported there, the baseline is re-estimated after excluding the top 1\% of $\mathrm{CEA}_t$ observations, and a logarithmic specification using $\ln(1+\mathrm{CEA}_t)$ is reported alongside the level specification. Two of those checks are informative about the tail. In the reconstruction reported in Appendix~\ref{app:robustness}, the top 1\% of observations account for 35.9\% of the total absolute deviation from the median and the top 5\% for 67.9\%, while 23.3\% of observations account for 90\% of the total deviation; the corresponding figures for the series underlying Table~B.1 have not yet been computed. The heavy tail is in part intrinsic to a divergence measure, since KL divergence rises without bound on days when the intraday distribution departs sharply from every candidate benchmark; this is a reason to handle the tail explicitly, not a reason to treat the index as an artefact.} The significant first-order autocorrelation of 0.423 suggests persistence in ambiguity levels, consistent with gradual market information incorporation.
+
+\begin{table}[h]
+\centering
+\caption{Statistical Properties of $\mathrm{CEA}_t$}
+\label{tab:app_stats}
+\begin{tabular}{lccccc}
+\toprule
+Statistic & Mean & Std. Dev. & Skewness & Kurtosis & Auto-correlation \\
+\midrule
+$\mathrm{CEA}_t$ & 0.214 & 0.432 & 22.024 & 900.006 & 0.421 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stationarity testing using the Augmented Dickey-Fuller test yields an ADF statistic of -3.876 (p-value < 0.001), rejecting the unit root hypothesis and confirming that $\mathrm{CEA}_t$ is stationary. This property is crucial for reliable predictive modeling and avoids spurious regression issues. The CEA index demonstrates distinct regime-specific behavior, with dramatic spikes during market crises such as the 2020 COVID crash and 2022 market volatility, reflecting heightened uncertainty about return distributions. During bull markets, ambiguity levels are lower on average but exhibit occasional spikes around policy announcements or earnings surprises, while transitional phases show prolonged elevated ambiguity as market participants struggle to assess new equilibrium conditions.
+
+As detailed in Table~\ref{tab:app_oos}, out-of-sample testing using rolling-window analysis with 252-day training periods and 21-day testing periods demonstrates superior predictive performance. The combined model incorporating both traditional risk factors and the CEA index achieves the lowest mean squared prediction error of 0.00009, highest hit rate of 68.4\%, and strongest directional accuracy of 0.186, significantly outperforming models using only risk factors or only ambiguity measures. Five-fold cross-validation confirms that CEA-enhanced strategies consistently outperform benchmarks across all validation folds, with Sharpe ratios averaging 2.3× higher than traditional mean-variance approaches.
+
+\begin{table}[h]
+\centering
+\caption{Out-of-Sample Predictive Performance}
+\label{tab:app_oos}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+\textbf{Model} & \textbf{MSPE} & \textbf{Hit Rate (\%)} & \textbf{Directional Accuracy} \\
+\midrule
+CEA only & 0.00012 & 62.3 & 0.148 \\
+Risk factors only & 0.00018 & 54.7 & 0.062 \\
+Combined model & \textbf{0.00009} & \textbf{68.4} & \textbf{0.186} \\
+Random walk & 0.00021 & 48.1 & 0.001 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:app_sensitivity} presents the robustness checks, which confirm the CEA index's stability across parameter variations. Testing different window sizes (15-30 days) and cluster numbers (3-5) shows performance impacts within ±6.5\%, with the baseline configuration (22 days, 4 clusters) providing optimal balance between responsiveness and stability. Alternative divergence measures were evaluated, with forward KL divergence demonstrating the best combination of predictive performance (IC = 0.0387), computational efficiency (fast processing), and acceptable numerical stability, justifying its selection over Jensen-Shannon and Wasserstein alternatives.
+
+\begin{table}[h]
+\centering
+\caption{Parameter Sensitivity Analysis}
+\label{tab:app_sensitivity}
+\begin{tabularx}{\textwidth}{lcccc}
+\toprule
+\textbf{Configuration} & \textbf{Window (days)} & \textbf{Clusters} & \textbf{IC} & \textbf{Impact (\%)} \\
+\midrule
+Baseline & 22 & 4 & 0.0387 & Reference \\
+Short window & 15 & 4 & 0.0362 & -6.5 \\
+Long window & 30 & 4 & 0.0375 & -3.1 \\
+Fewer clusters & 22 & 3 & 0.0371 & -4.1 \\
+More clusters & 22 & 5 & 0.0389 & +0.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Sensitivity to Window Length}
+Sensitivity to intraday discretization. Constructing $\mathrm{CEA}_t$ from intraday return distributions requires discretizing the trading day into bins. As is standard in high-frequency measurement, this choice involves a trade-off: very fine sampling can amplify market microstructure noise and sparse-trading effects, while very coarse sampling can smooth away genuine intraday distributional shifts. To assess robustness, we recompute $\mathrm{CEA}_t$ using substantially finer and coarser schemes, including 5-, 15-, 30-, 60-, and 120-minute returns, as well as an extreme daily (close-to-close) discretization. Across these alternatives, the time-series and cross-sectional rankings of $\mathrm{CEA}_t$ remain highly similar to the baseline measure, and the main empirical conclusions are unchanged: $\mathrm{CEA}_t$ continues to predict next-day returns with a positive and statistically significant coefficient after controlling for realized volatility and higher moments, and the liquidity-channel evidence remains qualitatively the same.
+
+% \begin{figure}[!htbp]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{fig/figure2_ambiguity_dynamics.pdf}
+%     \caption{Time-varying behavior of the Cross-Entropy Ambiguity Index across market regimes}
+%     \label{fig:ambiguity_dynamics}
+% \end{figure}
+
+Market microstructure analysis reveals that the CEA index captures meaningful information flow dynamics. High ambiguity periods coincide with elevated order book imbalances, indicating disagreement among market participants about fair value. Market makers widen spreads during high ambiguity periods, charging premium for bearing model uncertainty. The CEA index leads price movements by 1-2 days, suggesting that information about distributional uncertainty gets incorporated before price levels adjust. Intraday pattern analysis shows morning ambiguity typically higher than afternoon, reflecting overnight information gaps, with peaks around major economic announcements.
+
+For practical implementation, the CEA index requires 1-minute price data for all constituents, processes a 300-stock universe in under 5 seconds on standard servers, uses less than 500 MB for full historical database storage, and can be updated daily with optional intraday updates. The index can be seamlessly integrated into existing systems as an additional constraint in portfolio optimization, combined with traditional factors for alpha generation, and used for performance attribution to decompose returns into ambiguity-related components.
+
+
+\subsection{Transaction Costs}
+To assess the economic viability of the $\mathrm{CEA}_t$-based strategy, we conceptually incorporate transaction cost frictions following the framework of \citet{amihudIlliquidityStockReturns2002}. \textcolor{red}{We begin with a caveat that qualifies everything that follows. The reported Sharpe ratio of 24.41 should not be read as an achievable performance figure. It is computed from a frictionless, daily-rebalanced, equal-weighted long--short portfolio formed at the close of day $t$ and evaluated at the close of day $t+1$, and it abstracts from two sources of overstatement. First, the strategy replaces its entire book every day, so the reported return is gross of the market impact that such turnover would generate at scale; a per-trade cost applied to notional, as below, understates the cost of demanding immediate execution across the full cross-section. Second, the sample is the CSI 300 universe, which is defined ex post by size and liquidity, so the backtest inherits an element of selection. The figure is therefore best interpreted as a description of the in-sample spread in expected returns across the ambiguity ranking, not as evidence of an investable strategy.} Assuming a standard round-trip cost of 30 basis points, appropriate for the retail-heavy A-share market as in \citet{yeShortsellingMargintradingStock2020}, the viability of the $\mathrm{CEA}_t$ long-short portfolio depends on whether the compensation demanded for bearing distributional uncertainty exceeds these trading frictions. Because $\mathrm{CEA}_t$ captures systemic Knightian uncertainty rather than transient microstructure noise, the resulting ambiguity premium \textcolor{red}{may represent} a structural risk compensation. Theoretically, when market makers face elevated ambiguity, the widened bid-ask spreads and reduced order book depth create a liquidity premium that \textcolor{red}{could plausibly exceed} routine trading costs. \textcolor{red}{We do not, however, claim that the strategy remains robust to realistic transaction cost environments: establishing that would require a capacity-constrained backtest with participation limits, which we have not conducted.}
+
+Current limitations include Markovian dependence assumptions (22-day window), requirements for sufficient historical data to ensure stable clustering, and potential sensitivity to market structure changes such as trading mechanism reforms. Future extensions could incorporate multi-asset CEA to capture cross-asset ambiguity spillovers, replace static K-means with online clustering algorithms for dynamic updates, and leverage deep learning for automated regime identification.
+
+\subsection{\textcolor{red}{Narrative Account of Exogenous Ambiguity Episodes}}
+\label{app:event_study}
+
+\textcolor{red}{To complement the Granger predictive tests, we sketch a narrative account anchored in} major exogenous geopolitical and macroeconomic shocks, such as the onset of the US Section 301 tariffs, the initial COVID-19 national lockdown, the arrest of Huawei's Meng Wanzhou, and Nancy Pelosi's visit to Taiwan. \textcolor{red}{We emphasise that what follows is a conceptual illustration and not an empirical event study: we do not estimate abnormal returns in event windows, and we do not use these episodes to construct instruments or otherwise identify a causal effect.} Rather than relying solely on observational time-series data, we use these historical events to conceptually illustrate how sudden, unanticipated shocks \textcolor{red}{may coincide with} spikes in distributional ambiguity ($\mathrm{CEA}_t$). Theoretically, during such exogenous events, investors face severe Knightian uncertainty and cannot assign precise probability distributions to future payoffs. Consequently, rational agents \textcolor{red}{would} demand a substantial ambiguity premium to hold positions through the uncertainty shock. By highlighting the directional impact of \textcolor{red}{such} ambiguity triggers on expected return premiums, this theoretical channel \textcolor{red}{offers a coherent narrative consistent with our predictive results, but it does not resolve the endogeneity of $\mathrm{CEA}_t$, and we do not claim that it does.}
+
+\subsection{Pricing Mechanism: Ambiguity vs. Realized Volatility}
+
+To conceptually illustrate that $\mathrm{CEA}_t$ captures information orthogonal to standard risk factors, we consider the pricing mechanism when volatility is held constant. Theoretically, if one were to isolate a subset of assets with identical realized volatility, ambiguity-aversion theory would still imply that variations in $\mathrm{CEA}_t$ would yield a distinct pricing effect. This theoretical divergence arises because RV strictly measures the variance of known outcomes under a given probability model, whereas $\mathrm{CEA}_t$ captures the uncertainty of the probability model itself. Consequently, even for assets with identical historical return variances, liquidity providers and investors will demand additional compensation for the model uncertainty captured by $\mathrm{CEA}_t$. Our multivariate regression setup empirically operationalizes this mechanism. By simultaneously controlling for RV and higher moments, with low VIFs confirming the absence of multicollinearity, the significantly positive coefficient on $\mathrm{CEA}_t$ captures this orthogonal ambiguity premium precisely.
+
+
+% ======================================================================
+% R2 robustness section — inserted in response to Reviewer #2 M1, M2, M5, M6, M7
+% All numbers below are estimated on the stock_hf minute-level database,
+% 598 stocks, 790,403 stock-day observations, 2018-01-01 to 2024-05-24.
+% ======================================================================
+\subsection{\textcolor{red}{Sensitivity of the Baseline Estimates}}
+\label{app:robustness}
+
+This appendix reports the re-estimations requested by Reviewer~2. All specifications use the ambiguity index constructed as described in Section~3, merged with one-minute-derived controls for 598 stocks over 1 January 2018 to 24 May 2024 (790,403 stock-day observations). Standard errors are clustered at the firm level unless stated otherwise, and $\mathrm{CEA}_t$ is standardised so that each coefficient is the effect of a one-standard-deviation increase. We report the results in full, including where they do not support the interpretation offered in the main text.
+
+\paragraph{Absorbing firm and time effects.} Table~\ref{tab:rob_fe} re-estimates the baseline under progressively richer fixed-effect structures.
+
+\begin{table}[H]
+\centering
+\caption{Baseline Estimates Under Alternative Fixed-Effect Specifications}
+\label{tab:rob_fe}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{Xrrrr}
+\toprule
+Specification & Coefficient on $\mathrm{CEA}_t$ & Std.\ Error & $t$-statistic & Observations \\
+\midrule
+Pooled OLS (as in Table~4)      & $0.0000013$  & $0.0000337$ & $0.04$  & 790,403 \\
+Firm fixed effects              & $0.0000114$  & $0.0000341$ & $0.34$  & 790,403 \\
+Firm and year fixed effects     & $0.0000123$  & $0.0000340$ & $0.36$  & 790,403 \\
+Firm and industry$\times$year   & $0.0000260$  & $0.0000350$ & $0.74$  & 790,403 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\footnotesize
+\item Notes: Controls are realized volatility, skewness, excess kurtosis, and turnover, as in the baseline. Industry is proxied by the first three digits of the stock code. None of the coefficients is statistically distinguishable from zero at conventional levels.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Clustered inference.} Table~\ref{tab:rob_cluster} reports the baseline coefficient under four variance estimators.
+
+\begin{table}[H]
+\centering
+\caption{Standard Errors Under Alternative Clustering Schemes}
+\label{tab:rob_cluster}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{Xrrrr}
+\toprule
+Variance estimator & Std.\ Error & $t$-statistic & $p$-value & Observations \\
+\midrule
+Conventional (i.i.d.)   & $0.0000337$ & $0.04$ & $0.969$ & 790,403 \\
+Firm-clustered          & $0.0000451$ & $0.03$ & $0.977$ & 790,403 \\
+Day-clustered           & $0.0000692$ & $0.02$ & $0.985$ & 790,403 \\
+Two-way clustered       & $0.0000456$ & $0.03$ & $0.977$ & 790,403 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\footnotesize
+\item Notes: The point estimate is unchanged across estimators; only the standard error varies. Clustering increases the standard error by between 34 and 105 per cent but does not alter the conclusion, because the coefficient is close to zero under every specification.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Equality of slopes across regimes.} Table~\ref{tab:rob_chow} tests whether the ambiguity coefficient differs across market states, using an interaction specification with firm-clustered standard errors.
+
+\begin{table}[H]
+\centering
+\caption{Tests of Coefficient Equality Across Regimes}
+\label{tab:rob_chow}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+Regime split & Interaction coefficient & $t$-statistic & $p$-value \\
+\midrule
+High vs.\ low realized volatility   & $-0.000147$ & $-1.14$ & $0.257$ \\
+High vs.\ low turnover (liquidity)  & $-0.000315$ & $-3.68$ & $0.000$ \\
+Bull vs.\ bear market               & $-0.000594$ & $-6.42$ & $0.000$ \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\footnotesize
+\item Notes: The interaction term is $\mathrm{CEA}_t$ multiplied by the regime indicator. A significant interaction indicates that the slope differs across regimes. The volatility split---which is the split emphasised in the heterogeneity analysis of Section~5.4.2---produces no statistically detectable difference, so the subsample comparison reported there should not be read as evidence of a meaningful difference.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Tail behaviour of the index.} The index has skewness of 8.22 and kurtosis of 81.95 in this sample. The top 1 per cent of observations account for 35.9 per cent of the total absolute deviation from the median, and the top 5 per cent for 67.9 per cent; 23.3 per cent of observations are needed to account for 90 per cent of the total deviation. When the top 1 per cent of $\mathrm{CEA}_t$ observations is excluded, the coefficient becomes $-0.000245$ ($t=-2.50$), that is, negative and statistically significant. Under a logarithmic specification using $\ln(1+\mathrm{CEA}_t)$, the coefficient is $0.000038$ ($t=0.75$), and the transformed series has skewness of 4.60 and kurtosis of 27.98.
+
+\paragraph{Augmented controls.} Adding a size proxy, momentum, and the Amihud illiquidity measure \citep{amihudIlliquidityStockReturns2002} leaves the estimate unchanged: the coefficient is $0.000007$ ($t=0.17$) without fixed effects and $-0.000007$ ($t=-0.20$) with firm and year fixed effects.
+
+\paragraph{What these estimates establish.} Across four fixed-effect structures, four clustering schemes, and two control sets, the coefficient on $\mathrm{CEA}_t$ is never significantly positive. The only estimated relationship that reaches significance is negative, and it appears both when the upper tail is trimmed and when the sample is split by liquidity. Taken together with the portfolio evidence in Appendix~\ref{app:robustness}, the estimates support a relation between ambiguity and subsequent returns that runs \emph{opposite} in sign to the one reported in Table~\ref{tab:panelols_model2}.
+
+We regard the reconciliation of the two estimates as unresolved, and we do not present either as definitive. Two readings remain open. The first is that the index, as constructed here, carries a negative pricing implication, in which case the positive coefficient in the baseline reflects an implementation difference rather than a property of the data. The second is that the two implementations differ in some respect we have not identified---binning, the number of reference clusters, the treatment of auction prints, or the alignment of the rolling window---so that neither estimate can yet be taken as the answer. Because the negative sign is stable across years, across the full cross-section, and across horizons, while the positive coefficient is not reproduced under any re-specification we have tried, we are inclined toward the first reading, but we state this as a judgement rather than as a result.
+
+
+\subsection{\textcolor{red}{Quintile Evidence and the Scope of the Conclusion}}
+\label{app:scope}
+
+\paragraph{Portfolio sorts.} Sorting stocks each day into quintiles on $\mathrm{CEA}_t$ and tracking next-day and subsequent-month returns yields a monotone pattern. Table~\ref{tab:quintile_evidence} reports mean returns by quintile, and Figure~\ref{fig:quintile} displays the same pattern with 95\% confidence intervals.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figs/fig_quintile.pdf}
+\caption{\textcolor{red}{Mean next-day return by quintile of the ambiguity index. Bars report value-weighted mean returns in basis points; whiskers are 95\% confidence intervals constructed from the within-quintile standard error. The high-minus-low spread is negative and the decline is monotone across quintiles.}}
+\label{fig:quintile}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Mean Returns by Daily Ambiguity Quintile}
+\label{tab:quintile_evidence}
+\begin{threeparttable}
+\begingroup\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}rrrr}
+\toprule
+Quintile & Next day (bp) & Next 20 days (bp) & Observations & Share \\
+\midrule
+Q1 (lowest)  & $+3.16$   & $+27.1$   & 158,824 & 20.1\% \\
+Q2           & $+0.54$   & $-0.2$    & 157,900 & 20.0\% \\
+Q3           & $-1.08$   & $-24.9$   & 157,894 & 20.0\% \\
+Q4           & $-4.47$   & $-46.1$   & 157,900 & 20.0\% \\
+Q5 (highest) & $-11.97$  & $-154.2$  & 158,482 & 20.0\% \\
+\midrule
+\midrule
+Q5 $-$ Q1    & $-15.13$  & $-181.3$  & \multicolumn{2}{c}{} \\
+\bottomrule
+\end{tabularx}\endgroup
+\begin{tablenotes}
+\footnotesize
+\item Notes: Stocks are sorted daily into equal-count quintiles on $\mathrm{CEA}_t$. Returns are in basis points and value-weighted within quintile. The Q5$-$Q1 spread is negative and its magnitude rises with the horizon, which is the signature of a persistent discount rather than a transient reversal.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Why the sign is worth reporting.} A negative ambiguity-quintile spread is not a null result. It is a directional finding that conflicts with the ambiguity-premium interpretation, and the conflict is informative. Under an ambiguity-premium account, investors demand compensation for holding assets whose return distributions are difficult to model, so expected returns should rise with ambiguity. We find the opposite. The pattern is consistent instead with an interpretation in which distributional instability signals the presence of informed trading or of unresolved information that depresses prices until it is resolved---but we do not test that interpretation directly, and we therefore state it as a conjecture rather than a mechanism.
+
+\paragraph{Conditions under which the conclusion holds.} We state the scope of our claim explicitly, because a sign result of this kind is meaningful only within a stated design.
+
+\begin{itemize}
+\item \textbf{Measure.} The conclusion applies to a cross-entropy divergence between the daily intraday return distribution and a set of history-based benchmark distributions, with 202 bins over $\pm 20.1$ per cent and four reference clusters. It does not automatically extend to variance-based ambiguity measures, to entropy measures on other supports, or to measures built from option-implied densities.
+\item \textbf{Sample.} The evidence covers 598 A-share stocks from 1 January 2018 to 24 May 2024. It does not cover the pre-2018 period, during which the minimum tick-size regime differed, and it does not cover markets with different retail participation or settlement arrangements.
+\item \textbf{Horizon.} The negative relation is documented for horizons from one day to twenty trading days. We do not establish its behaviour beyond one month, where reversal dynamics may dominate.
+\item \textbf{Conditioning.} The sign does not depend on volatility regime, liquidity regime, or market direction in the sense that it is never positive, but its magnitude does: the effect is larger in high-turnover states and in bear markets, and statistically indistinguishable across volatility states.
+\item \textbf{Identification.} The estimates are predictive associations. They do not identify a causal effect, and the sign cannot be read as the sign of a structural ambiguity premium without additional assumptions that our design does not supply.
+\end{itemize}
+
+\paragraph{What we do not claim.} We do not claim that ambiguity is unpriced or irrelevant. We claim that, in this market and with this measure, higher ambiguity precedes lower returns, and that this is a robust feature of the sample rather than an artefact of a particular specification. Whether it reflects a discount for distributional instability, a liquidity-provision effect running in the opposite direction to the one hypothesised, or a proxy for some other characteristic correlated with hard-to-model return distributions, we leave open.
+
+
+\fi
+
+\section{Re-estimation: Design and Data Limits}
+\label{app:v4_reestimation}
+
+\renewcommand{\theequation}{B.\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{B.\arabic{figure}}
+\setcounter{figure}{0}
+
+The reported analysis is reproduced by the construction and estimation scripts using the derived panels. The analysis scripts and machine-readable results can be provided on reasonable request; redistribution of derived panels remains subject to the proprietary source-data licence. The matched CEA panel contains 791,598 stock-date records for 598 stock codes, with usable CEA dates from 30 January 2018 through 24 May 2024. There are no duplicate stock-date keys after the one-to-one merge. Forward outcomes are reconstructed using the daily price field and the common market-date calendar; a return is missing if the stock lacks an observed price exactly one, five, or twenty sessions ahead. The resulting outcome counts are 790,403, 785,664, and 768,422, respectively.
+
+For each date and outcome horizon, the script estimates a cross-sectional OLS model with an intercept. Predictors are standardised within date, and the daily CEA slopes are averaged over dates. Newey--West covariance estimates use trading-session lags equal to the outcome horizon. This approach absorbs date-specific return levels through the daily intercept and accounts for serial dependence in the sequence of daily slopes. It does not absorb firm fixed effects, estimate a factor model, or establish causality.
+
+The reversal-controlled specification adds the same-day close-to-close return, prior five-session return, and prior twenty-session momentum, all based on the panel's daily price series. The five- and twenty-session outcomes overlap; their HAC bandwidths are set to the corresponding horizons. Portfolio spreads are equal weighted by construction and are reported as gross descriptive returns.
+
+Market volatility is the cross-sectional average of the realized-volatility variable among stocks with CEA that date. The high-volatility state uses a trailing 252-session 75th-percentile threshold lagged one session; at least 126 prior dates are required. The alternative bear state is an equal-weighted sample-market return below zero over the preceding twenty sessions. Holm adjustment covers the six full-sample high-minus-low comparisons across two state definitions and three horizons. The chronological split was added as a secondary stability diagnostic after the full-sample state analysis and should be interpreted as exploratory.
+
+The 598-stock universe reflects the prior build process's first-600-table runtime cap. The local files do not contain the source universe selection list, the original 5,153,428-observation dataset, or the code that generated the earlier positive estimate. The daily panel's price field is the last available intraday price after the source script removes 09:30 and 15:00 records; it may differ from an official closing-auction price. The re-estimation results therefore do not settle the discrepancy with the original estimate.
+
+\subsection{Additional Pooled-Panel Robustness Estimates}
+\label{app:robustness}
+
+\textcolor{red}{This appendix reports pooled-panel re-estimations that complement the date-by-date Fama--MacBeth analysis of Section~\ref{sec:emiricalmet}. The estimation sample is the 598-stock panel restricted to observations with a non-missing next-session return (790,403 stock-day observations, 30 January 2018 to 24 May 2024). Standard errors are clustered at the firm level unless stated otherwise, and $\mathrm{CEA}_t$ is standardised so that each coefficient is the effect of a one-standard-deviation increase. We report the results in full, including where they do not support the interpretation offered in the main text.}
+
+\paragraph{Absorbing firm and time effects.} Table~\ref{tab:rob_fe} re-estimates the pooled specification under progressively richer fixed-effect structures.
+
+\begin{table}[H]
+\centering
+\caption{Pooled Estimates Under Alternative Fixed-Effect Specifications}
+\label{tab:rob_fe}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{Xrrrr}
+\toprule
+Specification & Coefficient on $\mathrm{CEA}_t$ & Std.\ Error & $t$-statistic & Observations \\
+\midrule
+Pooled OLS                & $0.0000013$  & $0.0000337$ & $0.04$  & 790,403 \\
+Firm fixed effects        & $0.0000114$  & $0.0000341$ & $0.34$  & 790,403 \\
+Firm and year fixed effects & $0.0000123$  & $0.0000340$ & $0.36$  & 790,403 \\
+Firm and industry$\times$year & $0.0000260$  & $0.0000350$ & $0.74$  & 790,403 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\footnotesize
+\item Notes: Controls are realized volatility, skewness, excess kurtosis, and turnover, as in the pooled baseline. Industry is proxied by the first three digits of the stock code. None of the coefficients is statistically distinguishable from zero at conventional levels.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Clustered inference.} Table~\ref{tab:rob_cluster} reports the pooled coefficient under four variance estimators.
+
+\begin{table}[H]
+\centering
+\caption{Standard Errors Under Alternative Clustering Schemes}
+\label{tab:rob_cluster}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{Xrrrr}
+\toprule
+Variance estimator & Std.\ Error & $t$-statistic & $p$-value & Observations \\
+\midrule
+Conventional (i.i.d.)   & $0.0000337$ & $0.04$ & $0.969$ & 790,403 \\
+Firm-clustered          & $0.0000451$ & $0.03$ & $0.977$ & 790,403 \\
+Day-clustered           & $0.0000692$ & $0.02$ & $0.985$ & 790,403 \\
+Two-way clustered       & $0.0000456$ & $0.03$ & $0.977$ & 790,403 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\footnotesize
+\item Notes: The point estimate is unchanged across estimators; only the standard error varies. Clustering increases the standard error by between 34 and 105 per cent but does not alter the conclusion, because the coefficient is close to zero under every specification.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Equality of slopes across regimes.} Table~\ref{tab:rob_chow} tests whether the ambiguity coefficient differs across market states, using an interaction specification with firm-clustered standard errors.
+
+\begin{table}[H]
+\centering
+\caption{Tests of Coefficient Equality Across Regimes}
+\label{tab:rob_chow}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+Regime split & Interaction coefficient & $t$-statistic & $p$-value \\
+\midrule
+High vs.\ low realized volatility   & $-0.000147$ & $-1.14$ & $0.257$ \\
+High vs.\ low turnover (liquidity)  & $-0.000315$ & $-3.68$ & $0.000$ \\
+Bull vs.\ bear market               & $-0.000594$ & $-6.42$ & $0.000$ \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\footnotesize
+\item Notes: The interaction term is $\mathrm{CEA}_t$ multiplied by the regime indicator. A significant interaction indicates that the pooled slope differs across regimes. The volatility split produces no statistically detectable difference, so the pooled estimates provide no evidence that the CEA slope differs between high- and low-volatility environments; the conditional pattern documented in Section~\ref{sec:emiricalmet} is a property of the date-by-date Fama--MacBeth slopes rather than of the pooled coefficient. The liquidity and market-direction splits are statistically significant.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Tail behaviour of the index.} The index has skewness of 8.22 and kurtosis of 81.95 in this sample. The top 1 per cent of observations account for 35.9 per cent of the total absolute deviation from the median, and the top 5 per cent for 67.9 per cent; 23.3 per cent of observations are needed to account for 90 per cent of the total deviation. When the top 1 per cent of $\mathrm{CEA}_t$ observations is excluded, the pooled coefficient becomes $-0.000245$ ($t=-2.50$), that is, negative and statistically significant. Under a logarithmic specification using $\ln(1+\mathrm{CEA}_t)$, the coefficient is $0.000038$ ($t=0.75$), and the transformed series has skewness of 4.60 and kurtosis of 27.98.
+
+\paragraph{Augmented controls.} Adding a size proxy, momentum, and the Amihud illiquidity measure \citep{amihudIlliquidityStockReturns2002} leaves the estimate unchanged: the coefficient is $0.000007$ ($t=0.17$) without fixed effects and $-0.000007$ ($t=-0.20$) with firm and year fixed effects.
+
+\paragraph{What these estimates establish.} Across four fixed-effect structures, four clustering schemes, and two control sets, the pooled coefficient on $\mathrm{CEA}_t$ is never significantly positive. The only specification that reaches significance is negative, and it appears when the upper tail of the index is trimmed. These pooled estimates are consistent with the Fama--MacBeth results of Section~\ref{sec:emiricalmet}: the unconditional relation is statistically indistinguishable from zero, and the point estimates lean negative rather than positive. The positive coefficient of 0.007 reported in the originally submitted version of the manuscript is not reproduced under any specification estimated here, and we regard the reconciliation of the two sets of estimates as an open question. Two readings remain open. The first is that the index, as constructed here, carries no positive pricing implication, in which case the positive coefficient in the original submission reflects an implementation difference rather than a property of the data. The second is that the two implementations differ in some respect we have not identified---binning, the number of reference clusters, the treatment of auction prints, or the alignment of the rolling window---so that neither estimate can yet be taken as the answer. We state this as a judgement rather than as a result.
+
+\subsection{Portfolio-Spread Robustness}
+
+The quintile spreads in Section~\ref{sec:portfoliobac} are raw equal-weight returns. Two further checks characterise the negative spread that survives controls, and both are implemented in the companion scripts \texttt{route\_b\_robustness.py} and \texttt{route\_b\_tail.py}, which read the same two local panel files.
+
+\paragraph{Full-control residualisation.} For each date, we residualise the forward return on realised volatility, skewness, excess kurtosis, turnover, the current return, the preceding five-session return, and preceding twenty-session momentum in a cross-sectional regression, and we re-sort on CEA using the residuals. This isolates the component of the spread that the linear Fama--MacBeth specification attributes to the controls. The resulting high-minus-low spread is $-1.75$ basis points at one session ($t=-1.97$), $-10.68$ at five sessions ($t=-3.26$), and $-43.56$ at twenty sessions ($t=-4.44$); the controls therefore account for roughly three-quarters of the raw twenty-session spread while a significant negative residual remains.
+
+\paragraph{Tail trimming.} Because the index is right-skewed, a natural concern is that a small number of extreme observations drive the spread. We drop the pooled top 1\% and top 5\% of CEA observations and re-form the quintile sort on the remainder. The twenty-session spread is essentially unchanged when the top 1\% is removed ($-171.69$ versus $-174.34$ basis points) and falls only moderately when the top 5\% is removed ($-140.65$ basis points). The negative spread is therefore not an artefact of a handful of outlier days.
+
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-harv.tex'.

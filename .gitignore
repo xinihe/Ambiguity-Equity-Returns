@@ -1,0 +1,20 @@
+# Licensed source data and derived stock-day panels: do not publish without permission.
+data/local_only/*
+!data/local_only/README.md
+outputs/local_only/*
+!outputs/local_only/README.md
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.spl
