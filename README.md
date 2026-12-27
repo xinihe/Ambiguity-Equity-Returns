@@ -4,7 +4,7 @@ This repository contains the code and manuscript files for the v7 revision of *A
 
 ## Data access
 
-The minute-level source data and the stock-day panels derived from them are proprietary/licensed and are not included in the public repository. The author's local working copy stores the two analysis panels under `data/local_only/`; `.gitignore` excludes them from Git. Machine-readable derived results are also kept local under `outputs/local_only/` pending confirmation that the provider licence permits redistribution. Do not force-add either directory.
+The minute-level source data and stock-day analysis panels are proprietary/licensed and are not included in this public repository. Machine-readable result files derived from these data are also excluded. They may be requested from the corresponding author and shared only to the extent permitted by the source-data licence.
 
 ## Repository layout
 
@@ -30,7 +30,7 @@ The resulting outputs are written under the ignored `outputs/local_only/` direct
 
 ## Data Availability
 
-The replication scripts, manuscript source, and documentation are available in this repository. The minute-level source data and derived stock-day panels are not included because of licensing restrictions. Eligible derived materials may be requested from the corresponding author, subject to the source-data licence.
+The replication scripts, manuscript source, and documentation are publicly available in this repository. The minute-level source data and stock-day analysis panels are proprietary/licensed and are not included. Machine-readable result files derived from these data are also not included; they may be requested from the corresponding author and shared only to the extent permitted by the source-data licence.
 
 ## Reuse
 
